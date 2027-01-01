@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>El Último Foco</title>
+<title>Eleven Spain</title>
 <meta name="claude:search" content="RPG de fútbol fantástico en 3D con estilo anime, ambientado en España. Historia con decisiones, barrio y ciudades explorables, fichajes, vínculos, once contra once y fútbol callejero con supertécnicas. Para móvil y ordenador.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,600;1,600;1,800&display=swap">
@@ -27,14 +27,11 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--sol);outline
 #skip{position:fixed;top:12px;right:12px;z-index:9;padding:9px 14px;background:#11131bcc;color:var(--crema);font:600 13px var(--f);border-left:4px solid var(--sol)}
 body.cine::before,body.cine::after{content:"";position:fixed;left:0;right:0;height:7vh;background:#07080c;z-index:3;pointer-events:none;animation:bn .4s}body.cine::before{top:0}body.cine::after{bottom:0}@keyframes bn{from{height:0}}
 body.negro #dlg{z-index:7;background:none;color:var(--crema);text-align:center;bottom:36%;clip-path:none}body.negro #dlg p{font-size:21px}body.negro #dlg:not(.narr){background:#11131b}
-#logo{position:fixed;top:8%;left:0;right:0;text-align:center;pointer-events:none;transform:rotate(-3deg)}
-#logo b{display:block;font:italic 800 clamp(46px,15vw,104px)/.86 var(--f);color:var(--crema);text-shadow:0 3px 0 var(--mar),0 7px 0 var(--tinta),0 12px 26px #0008}
-#logo b em{color:var(--sol);font-size:1.35em;text-shadow:0 0 34px #ffb84a,0 3px 0 #9c1626,0 8px 0 var(--tinta)}
-#logo i{display:block;margin:0 0 8px;font:900 clamp(20px,6.4vw,40px)/1 var(--jm);letter-spacing:.32em;text-indent:.32em;color:var(--sol);text-shadow:0 2px 0 var(--tinta),0 4px 12px #000a}
+#logo{position:fixed;top:8%;left:0;right:0;text-align:center;pointer-events:none}#logo .lg{position:relative;width:min(90vw,540px,70vh);margin:0 auto;animation:caelogo .55s cubic-bezier(.2,1.5,.4,1) both}#logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px #0009)}#logo u{position:absolute;inset:0;-webkit-mask:url(logo.webp) center/100% 100%;mask:url(logo.webp) center/100% 100%;background:linear-gradient(105deg,#fff0 42%,#fffc 50%,#fff0 58%) 130% 0/300% 100% no-repeat;animation:brillo 4.5s .6s infinite}@keyframes caelogo{0%{transform:scale(2.1) rotate(5deg);opacity:0;filter:brightness(4)}60%{opacity:1}100%{transform:none;filter:none}}@keyframes brillo{0%{background-position:130% 0}28%,100%{background-position:-60% 0}}@media (prefers-reduced-motion:reduce){#logo .lg,#logo u{animation:none}}
 #logo span{display:inline-block;margin-top:14px;padding:3px 16px;background:var(--sol);color:var(--tinta);font:italic 600 15px var(--f)}
 </style>
 <div id="lines" class="off"></div>
-<div id="logo" class="off"><i lang="ja">最後の灯</i><b>El Último<br><em>Foco</em></b><span>Fútbol de barrio contra todo lo demás</span></div>
+<div id="logo" class="off"><div class="lg"><img src="logo.webp" alt="Eleven Spain" width="1100" height="540"><u></u></div><span>Fútbol de barrio contra todo lo demás</span></div>
 <button id="skip" class="off">Saltar ▸▸</button>
 <style>
 #mhud,#hhud{display:none}
@@ -111,7 +108,7 @@ body.tecb::before,body.tecb::after{content:"";position:fixed;left:-5%;right:-5%;
 #fade{position:fixed;inset:0;background:var(--tinta);opacity:1;pointer-events:none;transition:opacity .35s;z-index:6}#fade:not(.on){opacity:0}
 #credits{position:fixed;top:7%;left:0;right:0;text-align:center;pointer-events:none;font:italic 800 clamp(34px,10vw,70px)/1 var(--f);text-shadow:0 4px 0 var(--tinta)}
 </style>
-<div id="radio" class="off"></div><div id="big" class="off"></div><div id="tech" class="off"></div><div id="versus" class="off"></div><div id="clash" class="off"></div><div id="credits" class="off">El Último Foco</div>
+<div id="radio" class="off"></div><div id="big" class="off"></div><div id="tech" class="off"></div><div id="versus" class="off"></div><div id="clash" class="off"></div><div id="credits" class="off">Eleven Spain</div>
 <style>
 #aim{position:fixed;left:0;top:0;width:0;height:0;z-index:3;pointer-events:none}
 #aim i{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border-radius:50%;background:repeating-conic-gradient(var(--c) 0 34deg,transparent 34deg 45deg);-webkit-mask:radial-gradient(closest-side,transparent 82%,#000 84%);mask:radial-gradient(closest-side,transparent 82%,#000 84%);filter:drop-shadow(0 0 5px #0009)}
@@ -175,7 +172,7 @@ body.mando #ask:not(.menu){bottom:50px}body.mando #dlg{bottom:50px}body.mando #t
 body:has(#ask.menu:not(.title):not(.off)) #logo{opacity:0}body.mando #toast{top:8px}body.tele #toast{top:8px}.help p{white-space:pre-line}
 body.mando .ag{padding:5px}#leyenda.col{flex-direction:column;padding:5px 8px;gap:5px;left:6px}
 @media (max-height:520px) and (min-aspect-ratio:1/1){#ask.duel{width:min(880px,92vw)}#ask.duel:has(.vs){left:0;right:0;margin:0 auto;transform:none}#ask.duel .vs{position:fixed;top:8px;left:0;right:0;width:min(640px,74vw);margin:0 auto}#ask.duel .ag{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}#ask.duel .ag:has(>:nth-child(6)){grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-height:500px) and (min-aspect-ratio:1/1){#logo b{font-size:min(8.6vw,17vh)}#logo i{font-size:24px;margin-bottom:4px}#logo span{font-size:13px;margin-top:8px}#toast{top:6px!important}#ask.movil{width:min(480px,94vw)}#ask.menu .ag.ico:has(>:nth-child(11)){grid-template-columns:repeat(6,minmax(0,1fr))}#ask.movil .ag{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#ask.movil .ab{padding-left:2px;padding-right:2px}}
+@media (max-height:500px) and (min-aspect-ratio:1/1){#logo .lg{width:min(46vw,108vh)}#logo span{font-size:13px;margin-top:8px}#toast{top:6px!important}#ask.movil{width:min(480px,94vw)}#ask.menu .ag.ico:has(>:nth-child(11)){grid-template-columns:repeat(6,minmax(0,1fr))}#ask.movil .ag{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#ask.movil .ab{padding-left:2px;padding-right:2px}}
 #mapa{position:fixed;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#11131bf2;text-align:center;padding:20px}#mapa b{font:600 22px var(--f)}#mapa em{font:italic 800 clamp(28px,6vw,54px)/1.1 var(--f);color:var(--sol)}#mapa small{font-size:14px;opacity:.85}
 body.tele :is(#ask,#dlg,#score,#tide,#radar,#pz,#card,#hm,#hbox,#hcon,#mv,#radio,#toast,#tim,#clash,#skip,#leyenda,#mapa,#versus){zoom:var(--z)}
 body.tele .pag{max-height:calc(66vh/var(--z))}body.tele .res{max-height:calc(56vh/var(--z))}body.tele #leyenda{max-width:none}body.tele #logo{top:5%;right:44%;left:0}body.tele #ask.title{left:74%}

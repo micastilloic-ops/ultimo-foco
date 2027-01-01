@@ -6,7 +6,7 @@
   <uses-feature android:name="android.hardware.gamepad" android:required="false"/>
   <uses-feature android:name="android.software.leanback" android:required="false"/>
   <queries><package android:name="com.google.android.apps.chromecast.app"/></queries>
-  <application android:label="El Último Foco" android:icon="@mipmap/icono" android:banner="@drawable/rotulo" android:theme="@style/Juego"
+  <application android:label="Eleven Spain" android:icon="@mipmap/icono" android:banner="@drawable/rotulo" android:theme="@style/Juego"
       android:allowBackup="true" android:hardwareAccelerated="true" android:isGame="true" android:appCategory="game" android:usesCleartextTraffic="false">
     <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="fullUser"
         android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection|touchscreen"

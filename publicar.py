@@ -7,7 +7,7 @@ import sys,os,re,json,hashlib,base64,zipfile,shutil,subprocess,pathlib
 R=pathlib.Path(__file__).resolve().parent;JUEGO=pathlib.Path(os.environ.get('JUEGO',R/'juego'));K=pathlib.Path(os.environ.get('CLAVES','/mnt/project-files/claves-app'))
 REPO='micastilloic-ops/ultimo-foco';RAIZ=f'https://raw.githubusercontent.com/{REPO}/main/'
 RAIZ=os.environ.get('RAIZ_PRUEBA',RAIZ);SAL=pathlib.Path(os.environ.get('SALIDA',R))
-NATIVO=1 # número del instalador: subirlo al cambiar android/. Se firma como versión mínima solo si el juego lo necesita (MINIMO)
+NATIVO=2 # número del instalador: subirlo al cambiar android/. Se firma como versión mínima solo si el juego lo necesita (MINIMO)
 MINIMO=1
 run=lambda *a,**k:subprocess.run([str(x) for x in a],check=True,**k)
 def sh(*a,**k):return subprocess.run([str(x) for x in a],check=True,capture_output=True,**k).stdout

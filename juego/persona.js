@@ -101,7 +101,7 @@ function identity(k){const s=((k.num||3)*131+(k.skin&4095)*7+(k.hc&4095)*3+(k.ey
  if((k.w||1)>1.12){o.mej+=.35;o.cara+=.35}return Object.assign(o,k.cara||{})}
 const BOOTS=0x17191f;
 // ---------- persona ----------
-const LODD=()=>Q.tier>5?[1.5,7]:Q.tier>2?[2.3,10]:[3.4,15],NEAR=[];
+const LODD=()=>Q.tier>5?[1.3,5.5]:Q.tier>2?[2.2,8.5]:[3.8,16],NEAR=[];
 class Char{
  constructor(k){this.look=k;this.hum=1;this.bones=new Float32Array(17*16);this.w=[];for(let i=0;i<17;i++)this.w.push(new Float32Array(16));this.pose=new Float32Array(17*3);this.tg=new Float32Array(17*3);this.off=0;this.toff=0;
   this.x=0;this.y=0;this.z=0;this.face=0;this.ph=rnd();this.act='';this.at=0;this.bl=rnd(3);this.expr=0;this.scale=(k.h||1);this.vx=this.vz=this.af=this.as=0;this.sp=0;this.hr=[0,0,0,0];this.wob=new Float32Array(3);this.wv=[0,0,0];this.seed=rnd(9);this.long=k.long;this.est=[0,1,0,2,0,3,0,1,0,2,0][(k.num||0)%11];this.foot=0;this.lookAt=null;this.hy=0;this.faceNow=0;
@@ -119,7 +119,7 @@ class Char{
   if(o.cap){const[A0,E]=ph.S1,ax=norm(sub(E,A0)),u=norm(cross(ax,[0,0,1])),v=cross(ax,u),n=[26,16,8][l],r0=CAPR*ph.lim,R=[[CAPT[0],r0-.004],[CAPT[0]+.001,r0],[CAPT[1]-.001,r0+.001],[CAPT[1],r0-.004]].map(([t,r])=>{const p=vadd(A0,ax,t),q=[];for(let j=0;j<n;j++){const a=j/n*6.28318;q.push([0,1,2].map(i=>p[i]+u[i]*Math.cos(a)*r+v[i]*Math.sin(a)*r))}return q});lamina(g,R,{closed:1,col:hex(0xf0b93a),mat:16,b:[3,1,0],flip:1})}
   addHair(g,k,l,this.hcol,this.hs,0,this.hw);addAcc(g,k,l,this.hs,this.hw,ph);
   const m=g.build();m.lod=l;m.src=src;m.nh=nh;m.G=[0,0,0,0,0];if(l<2){m.hb=m.buf.slice(0,nh*32)}m.buf=null;m.tris=(m.n+m.na)/3;return m}
- meshFor(d){const D=LODD();let l=d<D[0]?0:d<D[1]?1:2;if(this.li!==undefined&&this.li<l&&d<D[this.li]*1.12)l=this.li;if(R.lodMin)l=Math.max(l,R.lodMin);if(this.look.lo&&l===0&&!R.lod0&&d>D[0]*.72)l=1;
+ meshFor(d){const D=LODD();let l=d<D[0]||this.foco&&d<13?0:d<D[1]?1:2;if(this.li!==undefined&&this.li<l&&d<D[this.li]*1.12)l=this.li;if(R.lodMin)l=Math.max(l,R.lodMin);if(this.look.lo&&l===0&&!R.lod0&&d>D[0]*.72)l=1;
   if(!this.ms[l]){if(l===0&&R.bn===R.fr&&(this.ms[1]||this.ms[2]))l=this.ms[1]?1:2;else{if(l===0)R.bn=R.fr;this.ms[l]=this.build(l);if(l===0){NEAR.push(this);while(NEAR.length>7){const o=NEAR.shift();if(o!==this)o.drop(0)}}}}
   this.li=l;const m=this.ms[l];if(l===0){const i=NEAR.indexOf(this);if(i>=0&&i<NEAR.length-1){NEAR.splice(i,1);NEAR.push(this)}}if(l<2)this.gesture(m);return m}
  shMesh(d){return d>6?this.ms[2]||(this.ms[2]=this.build(2)):this.meshFor(d)}
@@ -157,7 +157,7 @@ class Char{
   if(es===2||es===3){S(6,.42,.15,-.62);S(7,-1.46,.55,.62);S(8,.20,-.1,.35)}return 11}
  // cara: parpadeo, mirada, voz y ánimo
  mood(dt){const T=this.gt,G=this.G,t=R.time,e=this.expr;this.bl-=dt;if(this.bl<-.17)this.bl=rnd(1.4,4.6);const bk=this.bl<0?Math.sin(clamp(-this.bl/.17,0,1)*Math.PI):0,v=this.talk?clamp(.5+.62*Math.sin(t*10.7+this.seed)*Math.sin(t*3.1+this.seed*2)+.28*Math.sin(t*17.3),0,1):0;
-  T[1]=e===2?.72:e===3?-.12:this.ani+.05*Math.sin(t*.3+this.seed);T[2]=e===2?(this.talk||this.act==='celebra'?.20+v*.55:.05):v*.50;T[3]=e===3?.95:e===2?0:this.cen;T[4]=e===2?.55:this.talk?.22+.25*Math.sin(t*1.9+this.seed):.05;if(this.act==='triste'){T[1]=-.45;T[4]=.55;T[3]=.15}if(this.act==='carga'||this.act==='chut'||this.act==='estirada'){T[3]=.8;T[2]=Math.max(T[2],.35)}
+  T[1]=this.act==='celebra'?1:e===2?.80:e===3?-.12:this.ani+.05*Math.sin(t*.3+this.seed);T[2]=e===2?(this.act==='celebra'?.72+.15*Math.sin(t*4+this.seed):this.talk?.20+v*.55:.16):v*.50;T[3]=e===3?.95:e===2?0:this.cen;T[4]=e===2?.55:this.talk?.22+.25*Math.sin(t*1.9+this.seed):.05;if(this.act==='triste'){T[1]=-.45;T[4]=.55;T[3]=.15}if(this.act==='carga'||this.act==='chut'||this.act==='estirada'||this.act==='pcarga'||this.act==='pgolpe'){T[3]=.8;T[2]=Math.max(T[2],.35)}
   G[0]=lerp(e===2?.24:e===3?.26:this.lid,1.02,bk);const a=1-Math.exp(-9*dt),f=1-Math.exp(-26*dt);G[1]+=(T[1]-G[1])*a;G[2]+=(T[2]-G[2])*f;G[3]+=(T[3]-G[3])*a;G[4]+=(T[4]-G[4])*a;
   const g=this.gg;g[2]-=dt;if(g[2]<0){const s=rnd();g[2]=s<.4?rnd(.25,.7):rnd(.8,2.6);const k=this.talk?.5:1;g[0]=(s<.55?0:rnd(-.24,.24))*k;g[1]=(s<.55?0:rnd(-.09,.07))*k}const z=1-Math.exp(-38*dt),o=this.gz;o[0]+=(g[0]-o[0])*z;o[1]+=(g[1]-o[1])*z}
  update(dt){
@@ -168,13 +168,25 @@ class Char{
   if(A===''){k=this.locomotion(S,dt);if(this.hold){S(3,-.12,-.13,.13);S(4,-1.19,-.12,-.35);S(5,-.32,.24,.26);S(6,-.12,.13,-.13);S(7,-1.19,.12,.35);S(8,-.32,-.24,-.26)}}
   else{this.foot=0;
    if(A==='listo'){this.toff=-.13+br*.01;S(0,.24);S(1,.2);S(2,-.36);this.leg(S,9,.20,.09,.06,0,.24,0,0);this.leg(S,12,-.20,.09,-.05,0,.24,0,0);S(3,-.5,0,.42);S(4,-.95,0,-.2);S(6,-.5,0,-.42);S(7,-.95,0,.2)}
-   if(A==='chut'){k=26;if(t<.15){S(0,.04,.35);S(1,-.16,.4);S(2,.1,-.5);S(12,1.0,0,-.12);S(13,1.6);S(14,.7);S(9,-.22);S(10,.34);S(11,-.1);S(3,-.9,0,1.0);S(4,-.35);S(6,.75,0,-.4);S(7,-.5)}else{const u=sstep(.42,.62,t);S(0,-.22,-.45,.08);S(1,.34,-.35);S(2,.05,.45);S(12,-1.6+u*1.1,0,.1);S(13,.06+u*.5);S(14,.75);S(9,.18);S(10,.16);S(11,-.3);S(3,.7,0,.8);S(4,-.6);S(6,-1.05,0,-.45);S(7,-.4);this.toff=.03}if(t>.62)this.act=''}
+   if(A==='chut'){k=24;// armar: cadera abierta y brazo contrario delante; golpear: cuerpo encima; acompañar: la pierna cruza y el pie de apoyo se levanta
+    if(t<.15){S(0,.16,.55,-.10);S(1,-.24,.45,.10);S(2,.20,-.80);S(12,1.05,0,-.20);S(13,1.75);S(14,.75);S(9,-.62);S(10,.62);S(11,-.05);S(3,-1.05,-.2,1.05);S(4,-.55,0,-.1);S(6,.95,0,-.55);S(7,-.75);this.toff=-.075}
+    else if(t<.25){S(0,.02,-.15,.16);S(1,.26,-.15,-.10);S(2,.28,.25);S(12,-.62,0,.02);S(13,.30);S(14,.85);S(9,-.10);S(10,.34);S(11,-.2);S(3,.35,0,1.15);S(4,-.35);S(6,-.35,0,-.85);S(7,-.55);this.toff=-.03;k=34}
+    else{const u=sstep(.46,.66,t);S(0,-.30*(1-u),-.60*(1-u),.14*(1-u));S(1,.46*(1-u)+.1,-.45*(1-u),-.10);S(2,.05,.65*(1-u));S(12,-1.62+u*1.35,0,.26*(1-u));S(13,.10+u*.5);S(14,.70);S(9,.30*(1-u)-.1);S(10,.10+.2*u);S(11,.35*(1-u)-.1);S(3,.95*(1-u),0,.95);S(4,-.55);S(6,-1.25*(1-u),.2,-.55);S(7,-.75);this.toff=.045*(1-u)}if(t>.66)this.act=''}
    if(A==='pase'){k=24;if(t<.1){S(0,.04,.2);S(12,.55,.5);S(13,.8);S(9,-.12);S(10,.22);S(3,-.3,0,.45);S(6,.4,0,-.3)}else{S(0,-.05,-.18);S(1,.12);S(12,-.7,.7);S(13,.25);S(14,.1);S(9,.06);S(10,.14);S(3,.35,0,.45);S(6,-.45,0,-.35)}S(4,-.6);S(7,-.6);if(t>.34)this.act=''}
    if(A==='carga'){k=8;S(0,.1,.5);S(1,-.1,.35);S(2,.05,-.75);S(9,-.7,0,.25);S(10,.95);S(11,-.3);S(12,.4,0,-.25);S(13,.6);S(14,.2);S(3,-.3,0,.9);S(4,-1.5);S(6,.3,0,-.9);S(7,-1.4);this.toff=-.1+Math.sin(R.time*40)*.004}
    if(A==='salto'){k=12;const h=Math.sin(clamp(t/1.1,0,1)*Math.PI);this.toff=h*1.9;S(0,-.35,t*5.7);S(1,-.25);S(2,.15);S(9,.55);S(10,1.4);S(12,t>.65?-1.7:1.1);S(13,t>.65?.05:1.6);S(14,.6);S(11,.6);S(3,-.3,0,1.45);S(6,-.3,0,-1.45)}
-   if(A==='celebra'){const j=Math.abs(Math.sin(t*5.2+this.seed));this.toff=j*.24-(1-j)*.05;S(0,-.05);S(3,-2.55,0,.30);S(4,-.45-.3*j,0,-.1);S(6,-2.55,0,-.30);S(7,-.45-.3*j,0,.1);S(9,-.45*(1-j)-.1);S(10,.75*(1-j)+.25);S(12,-.3*(1-j)+.1);S(13,.7*(1-j)+.35);S(11,.5*j);S(14,.5*j);S(2,-.2);k=18}
+   if(A==='celebra'){const j=Math.abs(Math.sin(t*5.2+this.seed));this.toff=j*.24-(1-j)*.05;S(0,-.05);S(3,-2.55,0,.30);S(4,-.45-.3*j,0,-.1);S(6,-2.55,0,-.30);S(7,-.45-.3*j,0,.1);S(9,-.45*(1-j)-.1);S(10,.75*(1-j)+.25);S(12,-.3*(1-j)+.1);S(13,.7*(1-j)+.35);S(11,.5*j);S(14,.5*j);S(2,-.2);k=18;const e=(this.est+(this.gk||0))%4,z=Math.sin(t*9+this.seed);
+    if(e===1){S(1,.10,-.25);S(3,-.55,0,.75);S(4,-1.2);S(6,-2.5+.35*z,0,-.20);S(7,-1.15-.35*z)}// puño en alto
+    if(e===2){this.toff=-.05;S(0,.14,0,.20*Math.sin(t*3));S(1,.10);S(3,-.10,0,1.45);S(4,-.12);S(6,-.10,0,-1.45);S(7,-.12);S(9,-.55-.45*z);S(10,.65+.35*z);S(12,-.55+.45*z);S(13,.65-.35*z);S(11,.1);S(14,.1);S(2,-.30)}// avión
+    if(e===3){this.toff=-.16-.02*j;S(0,.10);S(1,-.22);S(2,-.40);S(3,.15,0,.55);S(4,-1.75,0,-.2);S(6,.15,0,-.55);S(7,-1.75,0,.2);S(5,-.3);S(8,-.3);this.leg(S,9,.20,.09,.10,0,.10,0,0);this.leg(S,12,-.20,.09,-.10,.1,.10,0,0)}}// rugido con los puños
    if(A==='caido'){const u=sstep(0,.32,t);S(0,-1.3*u,.2);S(1,.35);S(2,.4);S(9,-1*u);S(10,.75);S(12,-.55);S(13,1.0);S(3,.9,0,.8);S(4,-.4);S(6,.9,0,-.8);S(7,-.4);this.toff=-.70*u;k=15}
-   if(A==='parada'){k=16;S(0,.12);S(1,.05);S(2,-.1);S(3,-1.5,0,.18);S(4,-.22,0,-.1);S(6,-1.5,0,-.18);S(7,-.22,0,.1);S(5,-.9);S(8,-.9);this.toff=-.1;this.leg(S,9,.2,.09,.1,0,.12,0,0);this.leg(S,12,-.2,.09,-.02,0,.12,0,0)}
+   if(A==='parada'){k=13;// en guardia: bajo, sobre las puntas y con las manos abiertas
+    const d=Math.sin(R.time*6+this.seed);this.toff=-.15+.014*d;S(0,.26);S(1,.16);S(2,-.38,this.hy);this.leg(S,9,.27,.10,.07,.06,.26,0,0);this.leg(S,12,-.27,.10,-.03,.06,.26,0,0);S(3,-.55,-.1,.62+.04*d);S(4,-1.02,0,-.18);S(5,-.55,.2,0);S(6,-.55,.1,-.62-.04*d);S(7,-1.02,0,.18);S(8,-.55,-.2,0)}
+   if(A==='pcarga'){k=11;// coge impulso: abre los brazos y se encoge
+    const u=sstep(0,.45,t),z=Math.sin(R.time*44)*.006;this.toff=-.10-.16*u+z;S(0,.18+.16*u,.18*u);S(1,.10+.12*u,.10*u);S(2,-.30-.10*u,-.25*u);this.leg(S,9,.31,.09,.12,0,.18+.16*u,.18*u,0);this.leg(S,12,-.31,.09,-.10,.10,.18+.16*u,.18*u,0);S(3,.25+.35*u,0,1.02);S(4,-1.55,0,-.15);S(5,-.3);S(6,.25+.35*u,0,-1.02);S(7,-1.55,0,.15);S(8,-.3)}
+   if(A==='pgolpe'){k=24;// planta las dos palmas y aguanta el empuje
+    const z=Math.sin(R.time*52)*.012*sstep(.15,.3,t);this.toff=-.19+z;S(0,.30);S(1,.12+z);S(2,-.36);this.leg(S,9,.19,.09,.36,-.05,.30,0,0);this.leg(S,12,-.21,.11,-.46,.45,.30,0,0);S(3,-1.72+z,-.28,.02);S(4,-.34);S(5,-1.05,.1,.1);S(6,-1.72-z,.28,-.02);S(7,-.34);S(8,-1.05,-.1,-.1)}
+   if(A==='ataja'){k=18;S(0,.12);S(1,.05);S(2,-.1);S(3,-1.5,0,.18);S(4,-.22,0,-.1);S(6,-1.5,0,-.18);S(7,-.22,0,.1);S(5,-.9);S(8,-.9);this.toff=-.1;this.leg(S,9,.2,.09,.1,0,.12,0,0);this.leg(S,12,-.2,.09,-.02,0,.12,0,0)}
    if(A==='estirada'){k=16;const q=clamp(t/.5,0,1),s=this.side||1;S(0,0,0,-s*1.4*sstep(0,.25,t));S(1,0,0,-s*.15);S(3,-2.8,0,.12);S(6,-2.8,0,-.12);S(4,-.18);S(7,-.18);S(9,.35,0,.2);S(12,-.45,0,-.1);S(10,.5);S(13,1.0);this.toff=(this.hi||.35)*Math.sin(q*Math.PI)-q*q*.46}
    if(A==='barrida'){k=20;S(0,-.95);S(1,.35);S(2,.4);S(9,-.75);S(10,.05);S(11,-.4);S(12,-.3);S(13,1.7);S(3,.95,0,.5);S(4,-.2);S(6,.7,0,-.85);S(7,-.5);this.toff=-.64;if(t>.8)this.act=''}
    if(A==='cabeza'){k=20;const h=Math.sin(clamp(t/.6,0,1)*Math.PI);this.toff=h*.62;S(0,t<.28?-.25:.25);S(1,t<.28?-.3:.35);S(2,t<.28?-.35:.4);S(9,.4);S(10,.9);S(12,.2);S(13,.7);S(3,-.6,0,.8);S(4,-1);S(6,-.6,0,-.8);S(7,-1);if(t>.6)this.act=''}

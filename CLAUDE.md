@@ -1,8 +1,8 @@
-# El Último Foco — app de Android
+# Eleven Spain — app de Android
 Se habla en español, de tú. Regla: no contar la historia (giros, identidades, final) en mensajes, commits ni notas.
 
 ## Publicar un cambio (siempre que cambie el juego)
-1. Cambiar y probar el juego. Manda el artefacto de Claude «El Último Foco»: comparar con `juego/` antes de empezar.
+1. Cambiar y probar el juego. Manda el artefacto de Claude «Eleven Spain» (antes «El Último Foco»): comparar con `juego/` antes de empezar.
 2. Copiar el juego a `juego/` SIN la carpeta `docs` (tiene destripes y este repositorio es o será público).
 3. `python3 publicar.py juego "notas cortas"` y luego commit y push a `main`. La app lo descarga al abrirse y lo pone en la portada.
 4. Actualizar también el artefacto (modo patch).
