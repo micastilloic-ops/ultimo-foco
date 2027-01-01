@@ -84,10 +84,24 @@ const tecOpts=(p,k,f)=>usable(p,k).filter(x=>!f||f(TEC[x.id])).map(x=>({x,t:TEC[
 const aiTec=(p,k,pr)=>{const u=usable(p,k).filter(x=>canUse(p,x));return u.length&&rnd()<pr?u[rnd(u.length)|0]:null};
 const aggr=()=>.2+(est(1).tec||0)+.035*Math.min(12,M.cfg.rival.lv||1)+(M.score[1]<M.score[0]?.12:0)+(M.tideT[1]>0?.25:0);
 
+// regate ganado: recorte (amago a un lado y salida por el otro) o autopase (balón por un lado, jugador por el otro)
+async function regate(o,e,ang,sd,ga,gd,mid){const b=M.ball,F=[Math.sin(ang),Math.cos(ang)],X=[Math.cos(ang),-Math.sin(ang)],ox=o.x,oz=o.z,ex=e.x,ez=e.z;
+ const pos=(p,f,l)=>{p.x=ox+F[0]*f+X[0]*l;p.z=oz+F[1]*f+X[1]*l};let c=0;const a0=Math.atan2(R.cam.e[0]-mid[0],R.cam.e[2]-mid[1]),d0=Math.hypot(R.cam.e[0]-mid[0],R.cam.e[2]-mid[1]),y0=R.cam.e[1],ty=R.cam.t[1];
+ CAM=dt=>{c+=dt;const k=ease(Math.min(1,c/.9)),mx=lerp(mid[0],o.x*.7+e.x*.3,k),mz=lerp(mid[1],o.z*.7+e.z*.3,k),d=d0+.5*k;R.cam.e=[mx+Math.sin(a0)*d,y0,mz+Math.cos(a0)*d];R.cam.t=[mx,lerp(ty,W<H?1.05:1.18,ease(Math.min(1,c/.22))),mz];R.cam.fov=.8};
+ o.ch.side=sd;e.ch.side=sd;if(gd)wait(.6).then(()=>{if(e.ch.act==='barrida')e.ch.at=.2});
+ if(ga===0){o.ch.set('recorte');if(!gd)wait(.2).then(()=>{e.ch.set('quebrado')});let paso=0;
+  await tween(1.0,k=>{const A=clamp(k/.30,0,1),B=clamp((k-.30)/.70,0,1),f=.22*ease(A)+3.9*(B*B*(3-2*B)*.35+B*.65),l=-sd*.34*Math.sin(A*Math.PI/2)*(1-sstep(0,.3,B))+sd*1.15*Math.sin(Math.min(1,B*1.25)*Math.PI*.5)*(1-.45*sstep(.55,1,B));pos(o,f,l);o.face=ang+sd*(B>0?.62*Math.sin(Math.min(1,B*1.5)*Math.PI):-.15*A);
+   if(!paso&&k>.30){paso=1;Snd.play('touch');kickDust(b,12);estela(o.ch,.35)}
+   const g=clamp(gd?k*1.5:0,0,1),h=sstep(.1,.35,k);e.x=ex-F[0]*g*2.4-X[0]*sd*(gd?0:.42)*h;e.z=ez-F[1]*g*2.4-X[1]*sd*(gd?0:.42)*h})}
+ else{M.dribble=0;M.bf=()=>{};o.ch.set('pase');Snd.play('kick',.5);if(!gd)wait(.3).then(()=>{e.ch.side=-sd;e.ch.set('quebrado')});
+  await tween(1.05,k=>{const u=Math.min(1,k*1.28),q=1-Math.pow(1-u,1.7),f=3.9*(k<.12?k*.5:.06+.94*(k-.12)/.88),l=sd*1.10*Math.sin(Math.min(1,k*1.06)*Math.PI);pos(o,f,l);o.face=ang+sd*.55*Math.cos(Math.min(1,k*1.06)*Math.PI)*(k>.12?1:0);
+   const bf=.45+3.95*q,bl=-sd*.78*Math.sin(q*Math.PI),x=ox+F[0]*bf+X[0]*bl,z=oz+F[1]*bf+X[1]*bl;b.vx=(x-b.x)*60;b.vz=(z-b.z)*60;b.x=x;b.z=z;b.y=BR;b.rollSpin();b.spinRot(1/60);
+   const g=clamp(gd?k*1.3:0,0,1);e.x=ex-F[0]*g*1.6;e.z=ez-F[1]*g*1.6});M.bf=null;M.dribble=1}
+ b.vx=F[0]*5;b.vz=F[1]*5;o.vx=F[0]*5;o.vz=F[1]*5;o.face=ang}
 async function duel(o,e){ // o lleva el balón, e intenta quitarlo
  M.state='seq';const user=o.t===0?o:e===M.me?e:null,ang=Math.atan2(e.x-o.x,e.z-o.z);o.face=ang;e.face=ang+Math.PI;o.vx=o.vz=e.vx=e.vz=0;
  const mid=[(o.x+e.x)/2,(o.z+e.z)/2];for(const p of[o,e]){const s=p===o?-1:1;p.x=mid[0]+Math.sin(ang)*.95*s;p.z=mid[1]+Math.cos(ang)*.95*s}
- let c=0,sd=rnd()<.5?1:-1;const cam=()=>dt=>{c+=dt;const a=ang+sd*(FR+.35-c*.05),d=W<H?5:3.9;R.cam.e=[mid[0]+Math.sin(a)*d,W<H?1.45:1.15,mid[1]+Math.cos(a)*d];R.cam.t=[mid[0],W<H?1.02:.50,mid[1]];R.cam.fov=.8};
+ let c=0,sd=rnd()<.5?1:-1;const cam=(z=0)=>dt=>{c+=dt;if(z)z=Math.min(2,z+dt*5);const a=ang+sd*(FR+.35-c*.05),d=W<H?5:3.9;R.cam.e=[mid[0]+Math.sin(a)*d,W<H?1.45:1.15,mid[1]+Math.cos(a)*d];R.cam.t=[mid[0],lerp(W<H?1.02:.50,W<H?1.05:1.18,z?z-1:0),mid[1]];R.cam.fov=.8};
  let ga=rnd(2)|0,gd=rnd(2)|0,to=null,te=null;const quick=!user,lee=est(1).lee,fia=M.ps.some(p=>p.t===0&&has(p,'lectura'))?.93:.72;if(lee&&rnd()<.72){const m=user===o?M.mem.a:M.mem.d;if(Math.abs(m[0]-m[1])>.6){const f=m[1]>m[0]?1:0;if(user===o)gd=f;else ga=1-f}}
  if(!quick){o.ch.set('listo');e.ch.set('listo');o.ch.expr=e.ch.expr=3;CAM=cam();Snd.play('duel');lines(1,0xffffff);hudMode('none');await wait(.28);lines(0)}
  const an=allies(o),en=allies(e);if(!quick){const cx=R.cam.e[0],cz=R.cam.e[2],lx=mid[0]-cx,lz=mid[1]-cz,ll=Math.hypot(lx,lz)||1;for(const p of M.ps)if(p!==o&&p!==e){const u=((p.x-cx)*lx+(p.z-cz)*lz)/ll,s=Math.abs((p.x-cx)*lz-(p.z-cz)*lx)/ll;if(u>-.5&&u<ll+.6&&s<2.4)p.ch.hide=1}}
@@ -101,11 +115,12 @@ async function duel(o,e){ // o lleva el balón, e intenta quitarlo
  let A=stat(o,1)*(to?tecPow(o,to):1)*(read>0?1.2:read<0?.84:1)*(adv>0?1.15:1)*teamUp(an)*boost(o)*(has(o,'calle')&&M.cfg.small?1.12:1)*rnd(.92,1.08),D=stat(e,2)*(e.t?TUNE.df:1)*(te?tecPow(e,te):1)*(adv<0?1.15:1)*teamUp(en)*boost(e)*rnd(.92,1.08);if(o.t===1)A*=est(1).choque||1;else D*=est(1).choque||1;
  if(quick)D*=.86;if(est(1).roba&&user){user.pf=Math.max(0,user.pf-est(1).roba);user.pt=Math.max(0,user.pt-est(1).roba*.5)}const win=A>=D;M.st.du[win?0:1]+=user?1:0;pay(o,5);pay(e,5);
  if(to||te)M.nt+=user&&((user===o&&to)||(user===e&&te))?1:0;if(to){spend(o,to);if(!quick)await showTech(o,to.id,e)}if(te){spend(e,te);if(!quick)await showTech(e,te.id,o)}
- if(!quick){if(to||te)endTech();CAM=cam();clash(A,D,to?TEC[to.id].n:['Recorte','Autopase'][ga],te?TEC[te.id].n:['Plantarse','Barrida'][gd],ELS[o.el].c,ELS[e.el].c)}
+ if(!quick){if(to||te)endTech();CAM=cam(1);clash(A,D,to?TEC[to.id].n:['Recorte','Autopase'][ga],te?TEC[te.id].n:['Plantarse','Barrida'][gd],ELS[o.el].c,ELS[e.el].c)}
  const ox=o.x,oz=o.z,ex=e.x,ez=e.z,sx=Math.cos(ang),sz=-Math.sin(ang),q=win?1:-1;M.dribble=1;
- o.ch.set('');o.ch.expr=win?2:3;e.ch.expr=win?3:2;if(gd&&!te)e.ch.set('barrida');else if(!te)e.ch.set('listo');else e.ch.set(win?'caido':'');
- if(win){if(to&&!quick)e.ch.set('caido');await tween(quick?.22:.6,k=>{const u=ease(k),b=Math.sin(k*Math.PI)*1.15*sd;o.v=8;o.x=ox+Math.sin(ang)*u*3.4+sx*b;o.z=oz+Math.cos(ang)*u*3.4+sz*b;if(gd&&!te){e.x=ex-Math.sin(ang)*u*1.3;e.z=ez-Math.cos(ang)*u*1.3}});{const f=derrota(!!to);e.ch.set('caido');e.stun=f;e.imm=f+1.6;e.lento=f+3;o.imm=Math.max(TUNE.im,2.4);e.vx=-Math.sin(ang)*2.6;e.vz=-Math.cos(ang)*2.6}tide(o.t,13);give(o)}
- else{await tween(quick?.22:.55,k=>{const u=ease(k);e.x=ex-Math.sin(ang)*u*1.9;e.z=ez-Math.cos(ang)*u*1.9;if(te)o.ch.set('caido')});o.ch.set('caido');give(e);M.contraT[e.t]=5;{const f=derrota(!!te);o.stun=f;o.imm=f+1.6;o.lento=f+3;e.imm=2.2;o.vx=-Math.sin(ang)*1.8;o.vz=-Math.cos(ang)*1.8}tide(e.t,15);if(e.t===0){M.steals++;if(e===M.me||quick)radio(pick([`¡Qué robo de ${e.n}!`,`¡${e.n} se la lleva limpia!`,`¡Balón para el Candil!`]))}else radio(pick([`¡${e.n} corta y sale jugando!`,`¡Se la quita ${e.n}!`]))}
+ o.ch.set('');o.ch.expr=win?2:3;e.ch.expr=win?3:2;if(gd&&!te)e.ch.set('barrida');else if(!te){e.ch.side=sd;e.ch.set(win?'listo':'robo')}else e.ch.set(win?'caido':'');
+ if(win&&!quick&&!to&&!te){await regate(o,e,ang,sd,ga,gd,mid);{const f=derrota(false);e.ch.side=ga?-sd:sd;if(gd&&e.ch.act==='barrida')e.ch.at=.95-f;else e.ch.set(gd?'caido':'quebrado');e.stun=f;e.imm=f+1.6;e.lento=f+3;o.imm=Math.max(TUNE.im,2.4);e.vx=-Math.sin(ang)*(gd?2.6:.5);e.vz=-Math.cos(ang)*(gd?2.6:.5)}tide(o.t,13);give(o)}
+ else if(win){if(to&&!quick)e.ch.set('caido');await tween(quick?.22:.6,k=>{const u=ease(k),b=Math.sin(k*Math.PI)*1.15*sd;o.v=8;o.x=ox+Math.sin(ang)*u*3.4+sx*b;o.z=oz+Math.cos(ang)*u*3.4+sz*b;if(gd&&!te){e.x=ex-Math.sin(ang)*u*1.3;e.z=ez-Math.cos(ang)*u*1.3}});{const f=derrota(!!to);e.ch.set('caido');e.stun=f;e.imm=f+1.6;e.lento=f+3;o.imm=Math.max(TUNE.im,2.4);e.vx=-Math.sin(ang)*2.6;e.vz=-Math.cos(ang)*2.6}tide(o.t,13);give(o)}
+ else{await tween(quick?.22:.55,k=>{const u=ease(k);mid[0]=lerp(mid[0],(o.x+e.x)/2,.10);mid[1]=lerp(mid[1],(o.z+e.z)/2,.10);const l=te?0:sd*(gd?.62:.90)*Math.sin(Math.min(1,k*1.25)*FR);const av=te||quick?2.1:gd?2.5:3.1;e.x=ex-Math.sin(ang)*u*av+sx*l;e.z=ez-Math.cos(ang)*u*av+sz*l;if(k>.3&&!te)M.ball.own=e;if(te)o.ch.set('caido');else if(k>.35&&!quick){o.ch.side=-sd;o.ch.set('quebrado')}});if(te||quick)o.ch.set('caido');give(e);M.contraT[e.t]=5;{const f=derrota(!!te);o.stun=f;o.imm=f+1.6;o.lento=f+3;e.imm=2.2;o.vx=-Math.sin(ang)*1.8;o.vz=-Math.cos(ang)*1.8}tide(e.t,15);if(e.t===0){M.steals++;if(e===M.me||quick)radio(pick([`¡Qué robo de ${e.n}!`,`¡${e.n} se la lleva limpia!`,`¡Balón para el Candil!`]))}else radio(pick([`¡${e.n} corta y sale jugando!`,`¡Se la quita ${e.n}!`]))}
  M.dribble=0;Snd.play(q>0===(o.t===0)?'win':'lose');if(!quick)await wait(.38);
  for(const p of M.ps)p.ch.hide=0;for(const p of[o,e]){p.ch.expr=0;if(p.stun<=0)p.ch.set('')}CAM=null;hudMode('match');
  if(M.cfg.goal==='robar'&&M.steals>=2)return finish(true);M.state='play'}
@@ -209,7 +224,7 @@ function steer(p,tx,tz,sp,dt){const dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz),k=d<
 // conducción: el pie toca, el balón se adelanta rodando, frena y vuelve a tocarlo
 function carry(o,dt){const b=M.ball,v=Math.hypot(o.vx,o.vz),f=[Math.sin(o.face),Math.cos(o.face)],s=[f[1],-f[0]],D=o.dr||(o.dr={d:.45,v:0,s:0});
  if(o.gk){const k=o.ch.scale||1;if(o.ch.act==='estirada'||o.ch.act==='ataja'||o.ch.act==='pgolpe'){const m=manos(o);b.x=m[0];b.y=Math.max(BR,m[1]);b.z=m[2];b.vx=b.vy=b.vz=0;return}b.x=o.x+f[0]*.34*k;b.z=o.z+f[1]*.34*k;b.y=lerp(b.y,1.02*k,.3);b.vx=o.vx;b.vz=o.vz;b.vy=0;return}
- D.v-=(1.1+.5*v)*dt;D.d+=D.v*dt;if(D.d<.42&&D.v<=0){D.d=.42;D.v=v<.4?0:.4+v*.155;D.s=(D.k=!D.k)?.085:-.085;if(v>1.5)Snd.play('touch',.45)}D.d=Math.min(D.d,1.25);
+ D.v-=(1.1+.5*v)*dt;D.d+=D.v*dt;D.e=(D.e||0)+dt;{const pie=o.ch.ph===undefined?0:frac(o.ch.ph),p0=pie>.84||pie<.06,p1=pie>.34&&pie<.56;if(D.d<.42&&D.v<=0)D.d=.42;/* toca con el pie que llega delante */if(D.d<=.43&&D.v<=0&&(v<1||p0||p1||D.e>.5)){D.e=0;D.v=v<.4?0:.4+v*.155;D.s=v<1?D.s:p0?.085:-.085;if(v>1.5)Snd.play('touch',.45)}}D.d=Math.min(D.d,1.25);
  const tx=o.x+f[0]*D.d+s[0]*D.s,tz=o.z+f[1]*D.d+s[1]*D.s,k=1-Math.exp(-(13+v)*dt),ox=b.x,oz=b.z;b.x+=(tx-b.x)*k;b.z+=(tz-b.z)*k;b.y=lerp(b.y,BR,1-Math.exp(-14*dt));if(dt>0){b.vx=(b.x-ox)/dt;b.vz=(b.z-oz)/dt;b.vy=0;b.rollSpin();b.spinRot(dt)}}
 const speed=p=>(4.55+p.st[4]*.0175)*(.8+.2*p.pf/p.pfm)*(M.tideT[p.t]>0?1.1:1)*(est(p.t).vel||1)*(M.contraT[p.t]>0?est(p.t).contra||1:1);
 function stepPlay(dt){
@@ -221,13 +236,13 @@ function stepPlay(dt){
  const mine=M.ps.filter(p=>p.t===0&&!p.gk);
  if(o&&o.t===0)M.me=o;else if(b.to&&b.to.t===0)M.me=b.to;else if(!M.lock||(M.lock-=dt)<=0){M.lock=0;const n=mine.reduce((a,c)=>dist(c,b)<dist(a,b)?c:a);if(dist(M.me,b)>dist(n,b)+(o?5:2.5)||M.me.stun>.3)M.me=n}
  const me=M.me,bp=o||b,chase=[0,1].map(t=>M.ps.filter(p=>p.t===t&&!p.gk&&p.stun<=0&&p!==me).sort((a,c)=>dist(a,bp)-dist(c,bp)));
- for(const p of M.ps){
+ for(const p of M.ps){p.ch.con=o===p&&!p.gk;
   p.cool-=dt;p.imm-=dt;if(p.dashT>0)p.dashT-=dt;if(p.lento>0)p.lento-=dt;const s=sgn(p.t),sp=speed(p)*(p.lento>0?.6:1);{const E=est(p.t);p.pf=clamp(p.pf+dt*(.55*(has(p,'motor')?2:1)/(E.cansa||1)-(E.press>=2&&!p.gk?.55:0)),0,p.pfm)}
   if(p.stun>0){p.stun-=dt;{const f=Math.exp(-5.5*dt);p.vx*=f;p.vz*=f}if(p.stun<=0)p.ch.set('')}
   else if(p.gk){
    if(o===p){steer(p,p.x,p.z,3,dt);p.hold-=dt;if(p.hold<=0)pass(p)}
    else{const loose=!o&&dist(p,b)<7*k&&Math.hypot(b.vx,b.vz)<14;if(loose)steer(p,b.x,b.z,sp,dt);else steer(p,clamp(b.x*.2,-M.gw*.8,M.gw*.8),-s*(hl-1.1),4.1,dt)}}
-  else if(p===me&&!(b.to===p&&!o)){const[ax,ay]=axis(),run=(inp.sprint||inp.far||keys.shift)&&p.pf>4&&Math.hypot(ax,ay)>.3,v=(sp+.5)*(run?1.34:1);if(p.dash>0){p.dash-=dt;const f=p.dd,w=sp*2.05;drive(p,f[0]*w,f[1]*w,dt,5);if((p.dg=(p.dg||0)-dt)<0){p.dg=.085;estela(p.ch,.3);burst(p.x,.05,p.z,5,{c:polvo(1),dust:1,sp:2,up:1.8,g:7,size:.06,life:.5,a:.9})}}else{if(run)pay(p,dt*6);drive(p,-ax*v,ay*v,dt,2)}p.run=run||p.dash>0}
+  else if(p===me&&!(b.to===p&&!o)){const[ax,ay]=axis(),run=(inp.sprint||inp.far||keys.shift)&&p.pf>4&&Math.hypot(ax,ay)>.3,v=(sp+.5)*(run?1.34:1);if(p.dash>0){p.dash-=dt;const f=p.dd,w=sp*2.05;drive(p,f[0]*w,f[1]*w,dt,5);if((p.dg=(p.dg||0)-dt)<0){p.dg=.085;estela(p.ch,.3);burst(p.x,.05,p.z,5,{c:polvo(1),dust:1,sp:2,up:1.8,g:7,size:.06,life:.5,a:.9})}}else{if(run)pay(p,dt*6);{const u=Math.hypot(p.vx,p.vz),q=Math.hypot(ax,ay);if((p.qt=(p.qt||0)-dt)<0&&o===p&&u>3&&q>.4){const cz=(-ax*p.vx+ay*p.vz)/(u*q),sg=(-ax*p.vz-ay*p.vx)/(u*q);if(cz<.55){/* recorte en carrera: planta el pie, pisa el balón y sale */p.qt=.55;p.ch.qui=Math.sign(sg||1)*-1;const D=p.dr;if(D){D.d=.42;D.v=0;D.e=.3}burst(p.x,.05,p.z,9,{c:0x4f7a2e,dust:1,sp:2,up:2,g:8,size:.05,life:.5,a:.9});Snd.play('touch',.7);p.vx*=.55;p.vz*=.55}}}drive(p,-ax*v,ay*v,dt,2)}p.run=run||p.dash>0}
   else if(b.to===p&&!o){// quien recibe va al punto de encuentro, no a por el balón; solo lo corrige si el pase se ha desviado o ya llega
    const [ax,ay]=p===me?axis():[0,0],bv=Math.hypot(b.vx,b.vz)||1,c=b.cita||[p.x,p.z],ux=b.vx/bv,uz=b.vz/bv,al=(c[0]-b.x)*ux+(c[1]-b.z)*uz,la=Math.abs((c[0]-b.x)*uz-(c[1]-b.z)*ux);
    if(al>0&&la<2.2&&bv>4.5){const s=Math.max(0,(p.x-b.x)*ux+(p.z-b.z)*uz),near=dist(p,b)<3.5;// se coloca en la línea del pase

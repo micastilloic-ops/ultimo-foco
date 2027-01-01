@@ -140,13 +140,14 @@ class Char{
   const f=this.face,sf0=Math.sin(f),cf=Math.cos(f),sc=this.scale,sp=this.sp,vf=this.vx*sf0+this.vz*cf,vs=this.vx*cf-this.vz*sf0,n=sp||1,df=vf/n,ds=vs/n,t=R.time+this.seed;
   if(sp>.35){const rf=sstep(2.2,5.4,sp),SL=clamp(.72+.36*sp,.6,3.1)*sc,st=lerp(.62,.37,rf),A=SL*st*.5/sc,pp=this.ph;this.ph+=sp/SL*dt;const ph=this.ph;this.foot=0;
    for(const i of[0,1])if(Math.floor(ph+i*.5)!==Math.floor(pp+i*.5))this.foot=i+1;
-   const w=ph*Math.PI*2,lx=clamp(vf*.021*rf+this.af*.02,-.3,.42)+.03*rf,lz=clamp(-this.as*.027,-.44,.44),ty=-.15*Math.cos(w)*lerp(.6,1,rf)*Math.sign(vf||1),bob=-Math.cos(2*(w-Math.PI*st))*lerp(-.012,.036,rf);
-   this.toff=lerp(-.016,-.055,rf)+bob;this.tox=.018*Math.sin(w)*(1-rf*.6);S(0,lx,ty,lz+.035*Math.sin(w)*(1-rf*.55));
+   const es=sstep(5.9,7.6,sp)*(vf>0?1:0),cb=this.cb||0,w=ph*Math.PI*2,lx=clamp(vf*.021*rf+this.af*.02,-.3,.42)+.06*rf+.15*es+.05*cb*(1-es),lz=clamp(-this.as*(.027+.012*cb),-.52,.52)+(this.qui||0)*.34,ty=-.15*Math.cos(w)*lerp(.6,1,rf)*Math.sign(vf||1),bob=-Math.cos(2*(w-Math.PI*st))*lerp(-.012,.042,rf)*(1+.35*es);
+   this.toff=lerp(-.016,-.055,rf)-.028*cb-.02*es+bob;this.tox=.018*Math.sin(w)*(1-rf*.6);S(0,lx,ty,lz+.035*Math.sin(w)*(1-rf*.55));
    for(const i of[0,1]){const p=frac(ph+i*.5),s=i?-1:1;let o,y,pt;if(p<st){const u=p/st;o=lerp(A,-A,u);y=.075*sstep(.55,1,u);pt=lerp(-.26*(1-rf*.6),0,Math.min(1,u*5))+.85*sstep(.55,1,u)}
-    else{const u=(p-st)/(1-st);o=lerp(-A,A*1.06,.5-.5*Math.cos(Math.PI*Math.pow(u,1.05)));y=.075*(1-u)*(1-u)+lerp(.09,.24+.022*sp,rf)*Math.sin(Math.PI*Math.pow(u,.72));pt=lerp(.85,-.26*(1-rf*.6),sstep(0,.75,u))}
+    else{const u=(p-st)/(1-st);o=lerp(-A,A*1.06,.5-.5*Math.cos(Math.PI*Math.pow(u,1.05)));y=.075*(1-u)*(1-u)+(lerp(.09,.24+.022*sp,rf)+.07*es-.07*cb*rf*(1-es))*Math.sin(Math.PI*Math.pow(u,.72));pt=lerp(.85,-.26*(1-rf*.6),sstep(0,.75,u))}
     this.leg(S,i?12:9,s*.078*(1-.45*rf)+ds*o,.09+y,df*o-.02*rf,pt,lx,ty,lz)}
-   const c=Math.cos(w),c2=Math.cos(w-.35),k=lerp(.40,.92,rf);S(1,.05*rf-.02,-ty*2.1+ds*.25,-lz*.35-.03*Math.sin(w)*(1-rf));S(2,-lx*.75-.03*rf,-ty*-.9-ds*.15+this.hy*.5,-lz*.5);
-   S(3,c*.78*k-.10*rf,-.10*rf,.05+.09*rf);S(4,-lerp(.30,1.62,rf)+lerp(-.16,.34,rf)*c2,0,-.10-.10*rf);S(6,-c*.78*k-.10*rf,.10*rf,-.05-.09*rf);S(7,-lerp(.30,1.62,rf)-lerp(-.16,.34,rf)*c2,0,.10+.10*rf);S(5,.05,0,-.04);S(8,.05,0,.04);return rf>.3?46:26}
+   const c=Math.cos(w),c2=Math.cos(w-.35),k=lerp(.40,.92,rf);S(1,.07*rf-.02+.09*es+.05*cb,-ty*(2.1+.5*es)+ds*.25,-lz*.35-.03*Math.sin(w)*(1-rf));S(2,-lx*.80-.05*rf-.08*es+.20*cb*(1-.6*es),-ty*-.9-ds*.15+this.hy*.5,-lz*.5);
+   const ka=k*(.84+.34*es-.14*cb),ab=.05+.09*rf+.30*cb-.05*es,do_=lerp(.30,1.50,rf)-.34*cb*(1-es),dv=lerp(-.16,.46,rf);// brazos: codo cerrado delante y abierto atrás; con balón, más separados para equilibrarse
+   S(3,c*ka+(.10*es-.02)*rf,-.10*rf,ab);S(4,-do_+dv*c2,0,-.10-.10*rf);S(6,-c*ka+(.10*es-.02)*rf,.10*rf,-ab);S(7,-do_-dv*c2,0,.10+.10*rf);S(5,.05,0,-.04);S(8,.05,0,.04);return rf>.3?46:26}
   // quieto: respiración, cambio de peso de una pierna a otra y hombros sueltos
   const b=Math.sin(t*1.7),h=Math.sin(t*.42),q=clamp(h*2.2,-1,1),nod=this.talk?.035*Math.sin(R.time*5.3+this.seed)+.02*Math.sin(R.time*8.9):0;this.foot=0;this.tox=.030*q;this.toff=-.005+b*.0015-.002*Math.abs(q);const rz=.045*q,ry=.05*h;S(0,.0,ry,rz);
   if(typeof M==='object'&&M&&M.on&&M.state==='play'&&!this.hold&&!this.talk){// en juego: sobre las puntas, rodillas flojas y manos listas
@@ -165,6 +166,7 @@ class Char{
   this.at+=dt;this.faceNow=this.expr;
   // velocidad medida por el desplazamiento real
   if(dt>0){let vx=(this.x-(this.lx??this.x))/dt,vz=(this.z-(this.lz??this.z))/dt;if(Math.hypot(vx,vz)>15)vx=vz=0;const a=1-Math.exp(-16*dt),ox=this.vx,oz=this.vz;this.vx+=(vx-ox)*a;this.vz+=(vz-oz)*a;const ax=(this.vx-ox)/dt,az=(this.vz-oz)/dt,sf=Math.sin(this.face),cf=Math.cos(this.face),e=1-Math.exp(-8*dt);this.af+=(ax*sf+az*cf-this.af)*e;this.as+=(ax*cf-az*sf-this.as)*e;this.sp=Math.hypot(this.vx,this.vz);this.lx=this.x;this.lz=this.z;this.mood(dt)}
+  {const e=1-Math.exp(-7*dt);this.cb=(this.cb||0)+((this.con?1:0)-(this.cb||0))*e;this.qui=(this.qui||0)*Math.exp(-5.5*dt)}
   const T=this.tg,S=(b,x,y=0,z=0)=>{T[b*3]=x;T[b*3+1]=y;T[b*3+2]=z},t=this.at,br=Math.sin(R.time*2.1+this.seed);T.fill(0);this.toff=0;this.tox=0;let k=14;const A=this.act;
   if(A===''){k=this.locomotion(S,dt);if(this.hold){S(3,-.12,-.13,.13);S(4,-1.19,-.12,-.35);S(5,-.32,.24,.26);S(6,-.12,.13,-.13);S(7,-1.19,.12,.35);S(8,-.32,-.24,-.26)}}
   else{this.foot=0;
@@ -173,6 +175,13 @@ class Char{
     if(t<.15){S(0,.16,.55,-.10);S(1,-.24,.45,.10);S(2,.20,-.80);S(12,1.05,0,-.20);S(13,1.75);S(14,.75);S(9,-.62);S(10,.62);S(11,-.05);S(3,-1.05,-.2,1.05);S(4,-.55,0,-.1);S(6,.95,0,-.55);S(7,-.75);this.toff=-.075}
     else if(t<.25){S(0,.02,-.15,.16);S(1,.26,-.15,-.10);S(2,.28,.25);S(12,-.62,0,.02);S(13,.30);S(14,.85);S(9,-.10);S(10,.34);S(11,-.2);S(3,.35,0,1.15);S(4,-.35);S(6,-.35,0,-.85);S(7,-.55);this.toff=-.03;k=34}
     else{const u=sstep(.46,.66,t);S(0,-.30*(1-u),-.60*(1-u),.14*(1-u));S(1,.46*(1-u)+.1,-.45*(1-u),-.10);S(2,.05,.65*(1-u));S(12,-1.62+u*1.35,0,.26*(1-u));S(13,.10+u*.5);S(14,.70);S(9,.30*(1-u)-.1);S(10,.10+.2*u);S(11,.35*(1-u)-.1);S(3,.95*(1-u),0,.95);S(4,-.55);S(6,-1.25*(1-u),.2,-.55);S(7,-.75);this.toff=.045*(1-u)}if(t>.66)this.act=''}
+   if(A==='recorte'){const s=this.side||1,a=s>0?12:9,d=s>0?9:12;// amago con el cuerpo a un lado y salida explosiva por el otro (a = pierna de apoyo)
+    if(t<.30){k=20;const u=sstep(0,.16,t);this.toff=-.13*u;const rz=s*.24*u;S(0,.16,s*.30*u,rz);S(1,.14,s*.34*u,rz*.5);S(2,-.05,-s*.45*u,-rz*1.1);this.leg(S,a,-s*.36*u-s*.06,.09,.05,0,.16,s*.30*u,rz);this.leg(S,d,-s*(.02+.16*Math.sin(u*3.14)),.13+.10*Math.sin(u*3.14),.30*u,-.15,.16,s*.30*u,rz);S(s>0?3:6,-.35,0,s*.95);S(s>0?4:7,-.70);S(s>0?6:3,.25,0,-s*.70);S(s>0?7:4,-.95)}
+    else{k=26;const u=sstep(.30,.44,t);this.toff=-.15+.05*u;const rz=-s*.34*(1-.3*u);S(0,.30,-s*.35,rz);S(1,.20,-s*.20,rz*.25);S(2,-.28,s*.20,-rz*.9);this.leg(S,a,-s*.46,.16,-.24,.75,.30,-s*.35,rz);this.leg(S,d,s*.26,.12+.10*(1-u),.34,-.1,.30,-s*.35,rz);S(s>0?3:6,.75,0,s*.70);S(s>0?4:7,-1.0);S(s>0?6:3,-.95,0,-s*.60);S(s>0?7:4,-1.15)}if(t>.52)this.act=''}
+   if(A==='quebrado'){const s=this.side||1,u=sstep(0,.22,t),v=sstep(.9,1.35,t);k=15;// se ha ido al lado del amago: rodilla y mano al césped, cabeza hacia quien se escapa
+    const a=s>0?9:12,d=s>0?12:9,rz=-s*.30*u*(1-v*.5);this.toff=-.40*u+.06*v;S(0,.34*u,s*.25*u,rz);S(1,.30*u,-s*.35*u,rz*.4);S(2,-.35,-s*.75*u,-rz);this.leg(S,a,s*.30,.09,.26,0,.34*u,s*.25*u,rz);this.leg(S,d,-s*.30,.10,-.42,.95,.34*u,s*.25*u,rz);S(s>0?3:6,-.55*u,0,s*.50);S(s>0?4:7,-.18);S(s>0?5:8,-.7*u);S(s>0?6:3,.55*u,0,-s*1.05*u);S(s>0?7:4,-.55)}
+   if(A==='robo'){k=22;const s=this.side||1,a=s>0?9:12,d=s>0?12:9,u=sstep(0,.13,t);// zancada larga con la puntera al balón
+    this.toff=-.24*u;S(0,.10,-s*.30*u,0);S(1,.26*u,-s*.2*u);S(2,-.2);this.leg(S,a,s*.06,.11,.58*u,-.30,.10,-s*.30*u,0);this.leg(S,d,-s*.13,.13,-.40*u,.80,.10,-s*.30*u,0);S(s>0?3:6,.75*u,0,s*.55);S(s>0?4:7,-.55);S(s>0?6:3,-.85*u,0,-s*.55);S(s>0?7:4,-.9);if(t>.5)this.act=''}
    if(A==='pase'){k=24;if(t<.1){S(0,.04,.2);S(12,.55,.5);S(13,.8);S(9,-.12);S(10,.22);S(3,-.3,0,.45);S(6,.4,0,-.3)}else{S(0,-.05,-.18);S(1,.12);S(12,-.7,.7);S(13,.25);S(14,.1);S(9,.06);S(10,.14);S(3,.35,0,.45);S(6,-.45,0,-.35)}S(4,-.6);S(7,-.6);if(t>.34)this.act=''}
    if(A==='carga'){k=8;S(0,.1,.5);S(1,-.1,.35);S(2,.05,-.75);S(9,-.7,0,.25);S(10,.95);S(11,-.3);S(12,.4,0,-.25);S(13,.6);S(14,.2);S(3,-.3,0,.9);S(4,-1.5);S(6,.3,0,-.9);S(7,-1.4);this.toff=-.1+Math.sin(R.time*40)*.004}
    if(A==='salto'){k=12;const h=Math.sin(clamp(t/1.1,0,1)*Math.PI);this.toff=h*1.9;S(0,-.35,t*5.7);S(1,-.25);S(2,.15);S(9,.55);S(10,1.4);S(12,t>.65?-1.7:1.1);S(13,t>.65?.05:1.6);S(14,.6);S(11,.6);S(3,-.3,0,1.45);S(6,-.3,0,-1.45)}
