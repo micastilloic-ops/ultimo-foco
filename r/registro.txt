@@ -1,0 +1,48 @@
+== vuelta 1
+--------- beginning of main
+01-01 17:58:12.662  4493  4542 I UltimoFoco: versión del juego 1 (de la app)
+01-01 17:58:17.550  4493  4620 I UltimoFoco: versión 2 descargada
+01-01 17:58:35.931  4493  4493 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":null,"foco":null,"dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:58:35.995  4493  4493 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":null,"foco":null,"dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:58:43.636  4493  4493 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":"menu title","foco":"Partida nueva","dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:58:43.636  4493  4493 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":"menu title","foco":"Partida nueva","dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:58:43.636  4493  4493 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":"menu title","foco":"Partida nueva","dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:58:43.791  4493  4493 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":"menu title","foco":"Partida nueva","dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:58:44.545  4493  4725 I UltimoFoco: listo
+01-01 17:58:45.463  4493  4542 I UltimoFoco: versión del juego 2 (descargada)
+01-01 17:58:49.365  4493  4493 I UltimoFoco: js LOG ESTADO {"v":2,"m":"title","sal":false,"ask":null,"foco":null,"dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:58:50.664  4493  4493 I UltimoFoco: js LOG ESTADO {"v":2,"m":"title","sal":false,"ask":"menu title","foco":"Partida nueva","dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:58:51.059  4493  4725 I UltimoFoco: listo
+    topResumedActivity=ActivityRecord{fb8553e u0 app.ultimofoco/.MainActivity t8}
+== vuelta 2
+--------- beginning of main
+01-01 17:58:56.242  5171  5208 I UltimoFoco: versión del juego 1 (de la app)
+01-01 17:58:59.604  5171  5243 I UltimoFoco: versión 2 descargada
+01-01 17:59:11.694  5171  5171 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":null,"foco":null,"dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:59:18.520  5171  5171 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":"menu title","foco":"Partida nueva","dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:59:18.520  5171  5171 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":"menu title","foco":"Partida nueva","dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:59:18.520  5171  5171 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":"menu title","foco":"Partida nueva","dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:59:18.922  5171  5171 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":"menu title","foco":"Partida nueva","dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:59:19.318  5171  5379 I UltimoFoco: listo
+01-01 17:59:20.229  5171  5204 I UltimoFoco: versión del juego 2 (descargada)
+01-01 17:59:24.869  5171  5171 I UltimoFoco: js LOG ESTADO {"v":2,"m":"title","sal":false,"ask":null,"foco":null,"dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:59:25.657  5171  5171 I UltimoFoco: js LOG ESTADO {"v":2,"m":"title","sal":false,"ask":"menu title","foco":"Partida nueva","dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:59:26.452  5171  5379 I UltimoFoco: listo
+    topResumedActivity=ActivityRecord{3419b60 u0 app.ultimofoco/.MainActivity t9}
+== vuelta 3
+--------- beginning of main
+01-01 17:59:32.148  5987  6037 I UltimoFoco: versión del juego 1 (de la app)
+01-01 17:59:35.172  5987  6059 I UltimoFoco: versión 2 descargada
+01-01 17:59:51.874  5987  5987 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":null,"foco":null,"dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:59:52.310  5987  5987 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":null,"foco":null,"dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:59:59.819  5987  5987 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":"menu title","foco":"Partida nueva","dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:59:59.819  5987  5987 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":"menu title","foco":"Partida nueva","dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 17:59:59.819  5987  5987 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":"menu title","foco":"Partida nueva","dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 18:00:00.320  5987  5987 I UltimoFoco: js LOG ESTADO {"v":1,"m":"title","sal":false,"ask":"menu title","foco":"Partida nueva","dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 18:00:00.693  5987  6104 I UltimoFoco: listo
+01-01 18:00:01.620  5987  6021 I UltimoFoco: versión del juego 2 (descargada)
+01-01 18:00:09.340  5987  5987 I UltimoFoco: js LOG ESTADO {"v":2,"m":"title","sal":false,"ask":null,"foco":null,"dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 18:00:09.671  5987  5987 I UltimoFoco: js LOG ESTADO {"v":2,"m":"title","sal":false,"ask":null,"foco":null,"dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+01-01 18:00:10.858  5987  6104 I UltimoFoco: listo
+01-01 18:00:11.670  5987  5987 I UltimoFoco: js LOG ESTADO {"v":2,"m":"title","sal":false,"ask":"menu title","foco":"Partida nueva","dlg":false,"mando":false,"cont":false,"gl":true} @https://appassets.androidplatform.net/game.js:202
+    topResumedActivity=ActivityRecord{5d37979 u0 app.ultimofoco/.MainActivity t10}

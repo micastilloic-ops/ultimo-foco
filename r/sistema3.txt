@@ -1,0 +1,60 @@
+01-01 17:59:30.216  1682  5445 I Icing   : doRemovePackageData app.ultimofoco
+01-01 17:59:30.222  1844  2717 D MediaProvider: Deleted 0 Android/media items belonging to app.ultimofoco on /data/user/0/com.google.android.providers.media.module/databases/external.db
+01-01 17:59:30.224  1844  2717 D MediaGrants: Removed 0 media_grants for 0 user for app.ultimofoco. Reason: Package orphaned
+01-01 17:59:30.262   952   952 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for app.ultimofoco for u0
+01-01 17:59:30.287   551  1572 I wm_create_activity: [0,97745273,10,app.ultimofoco/.MainActivity,NULL,NULL,NULL,268435456]
+01-01 17:59:30.287   551  1572 V SplashScreenExceptionList: SplashScreen checking exception for package app.ultimofoco (target sdk:34) -> false
+01-01 17:59:30.294   551  1572 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.ultimofoco/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 17:59:30.332   937   979 V WindowManagerShell: Transition requested: android.os.BinderProxy@c2601b2 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.ultim
+01-01 17:59:30.338   551   587 I am_proc_start: [0,5987,10192,app.ultimofoco,next-top-activity,{app.ultimofoco/app.ultimofoco.MainActivity}]
+01-01 17:59:30.338   551   587 I ActivityManager: Start proc 5987:app.ultimofoco/u0a192 for next-top-activity {app.ultimofoco/app.ultimofoco.MainActivity}
+01-01 17:59:30.357   551  2210 D CoreBackPreview: Window{d3eddb3 u0 Splash Screen app.ultimofoco}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@548b2e9, mPriority=0, mIsAnimationCallback=false}
+01-01 17:59:30.393  5987  5987 I app.ultimofoco: Using CollectorTypeCC GC.
+01-01 17:59:30.394  5987  5987 W app.ultimofoco: Unexpected CPU variant for x86: x86_64.
+01-01 17:59:30.394  5987  5987 W app.ultimofoco: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 17:59:30.401  5987  5987 E app.ultimofoco: Not starting debugger since process cannot load the jdwp agent.
+01-01 17:59:30.420   551  1003 I am_proc_bound: [0,5987,app.ultimofoco]
+01-01 17:59:30.422   551  1003 I wm_restart_activity: [0,97745273,10,app.ultimofoco/.MainActivity]
+01-01 17:59:30.424   551  1003 I wm_set_resumed_activity: [0,app.ultimofoco/.MainActivity,minimalResumeActivityLocked - onActivityStateChanged]
+01-01 17:59:30.726  5987  5987 D nativeloader: Configuring clns-6 for other apk /data/app/~~-hvOUIBCOxchnFR-_MFKfw==/app.ultimofoco-9ai00j6s0X2UqsnisUslRw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~-hvOUIBCOxchnFR-_MFKfw==/app
+01-01 17:59:30.836  5987  5987 V GraphicsEnvironment: ANGLE GameManagerService for app.ultimofoco: false
+01-01 17:59:30.836  5987  5987 V GraphicsEnvironment: app.ultimofoco is not listed in per-application setting
+01-01 17:59:30.856   551   575 V WindowManager: Sent Transition #13 createdAt=01-01 17:59:30.274 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.ul
+01-01 17:59:30.856   551   575 V WindowManager:     info={id=13 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{97ad621 Task{53dfd58 #10 type=standard A=10192:app.ultimofoco}}} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x5de502b sb=Rect(0, 0 - 1080, 
+01-01 17:59:31.098  5987  5987 W app.ultimofoco: Entry not found
+01-01 17:59:31.561  5987  6014 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.ultimofoco/app_webview/variations_seed_new"
+01-01 17:59:31.561  5987  6014 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.ultimofoco/app_webview/variations_seed"
+01-01 17:59:31.722   551   587 I am_proc_start: [0,6019,99002,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{app.ultimofoco/org.chromium.content.app.SandboxedProcessService0:0}]
+01-01 17:59:31.722   551   587 I ActivityManager: Start proc 6019:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {app.ultimofoco/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 17:59:32.003  5987  5987 I wm_on_create_called: [97745273,app.ultimofoco.MainActivity,performCreate,939]
+01-01 17:59:32.004  5987  5987 I wm_on_start_called: [97745273,app.ultimofoco.MainActivity,handleStartActivity,0]
+01-01 17:59:32.008  5987  5987 I wm_on_resume_called: [97745273,app.ultimofoco.MainActivity,RESUME_ACTIVITY,0]
+01-01 17:59:32.064  5987  5987 I wm_on_top_resumed_gained_called: [97745273,app.ultimofoco.MainActivity,topStateChangedWhenResumed]
+01-01 17:59:32.082   551  1799 D CoreBackPreview: Window{a2ef789 u0 app.ultimofoco/app.ultimofoco.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f110ec1, mPriority=0, mIsAnimationCallba
+01-01 17:59:32.093   551   579 I input_focus: [Focus request a2ef789 app.ultimofoco/app.ultimofoco.MainActivity,reason=UpdateInputWindows]
+01-01 17:59:32.863   551   665 I input_focus: [Focus entering a2ef789 app.ultimofoco/app.ultimofoco.MainActivity (server),reason=Window became focusable. Previous reason: NOT_VISIBLE]
+01-01 17:59:32.875   551   575 I sysui_multi_action: [319,586,321,543,322,2556,325,197,757,761,758,7,759,1,806,app.ultimofoco,871,app.ultimofoco.MainActivity,904,com.android.shell,905,0,945,152,1320,4,1321,4]
+01-01 17:59:32.881   551   575 I wm_activity_launch_time: [0,97745273,app.ultimofoco/.MainActivity,2556]
+01-01 17:59:32.881   551   575 I ActivityTaskManager: Displayed app.ultimofoco/.MainActivity for user 0: +2s556ms
+01-01 17:59:33.012   551  1753 D CoreBackPreview: Window{d3eddb3 u0 Splash Screen app.ultimofoco}: Setting back callback null
+01-01 17:59:33.019   551  1572 W InputManager-JNI: Input channel object 'd3eddb3 Splash Screen app.ultimofoco (client)' was disposed without first being removed with the input manager!
+01-01 17:59:33.555   551  2211 I ImeTracker: app.ultimofoco:339da1ab: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 17:59:33.555   551  2211 I ImeTracker: app.ultimofoco:339da1ab: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 17:59:33.709  1663  1663 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=
+01-01 17:59:41.016   551   585 I am_pss  : [5987,10192,app.ultimofoco,85912576,57827328,0,252313600,0,2,5]
+01-01 17:59:42.103   551  2210 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10144; uidState: IMPB; uidBFSL: n/a; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.andro
+01-01 17:59:48.256   551   611 I am_kill : [0,5300,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+01-01 17:59:51.505   551   585 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+01-01 17:59:58.148   551   585 I am_pss  : [5987,10192,app.ultimofoco,88948736,59244544,0,253579264,0,2,7]
+01-01 18:00:03.365     0     0 I init    : processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+01-01 18:00:03.381     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+01-01 18:00:03.384     0     0 I init    : starting service 'exec 23 (/system/bin/lmkd --reinit)'...
+01-01 18:00:03.406     0     0 I init    : ... started service 'exec 23 (/system/bin/lmkd --reinit)' has pid 6447
+01-01 18:00:03.235   153   153 I lowmemorykiller: lmkd data connection established
+01-01 18:00:03.289   153   153 I lowmemorykiller: Using psi monitors for memory pressure detection
+01-01 18:00:03.289   153   153 I lowmemorykiller: Properties reinitilized
+01-01 18:00:03.294  6447  6447 I lowmemorykiller: lmkd updated properties successfully
+01-01 18:00:03.294   153   153 I lowmemorykiller: lmkd data connection dropped
+01-01 18:00:03.294   153   153 I lowmemorykiller: closing lmkd data connection
+01-01 18:00:03.520     0     0 I init    : Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 6447) exited with status 0 oneshot service took 0.130000 seconds in background
+01-01 18:00:03.523     0     0 I init    : Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 6447) process group...

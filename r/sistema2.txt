@@ -1,0 +1,60 @@
+01-01 17:58:52.290   551  2214 I wm_finish_activity: [0,263738686,8,app.ultimofoco/.MainActivity,proc died without state saved]
+01-01 17:58:53.154   551  1796 I wm_task_removed: [8,8,0,removeChild, last child = ActivityRecord{fb8553e u0 app.ultimofoco/.MainActivity t-1 f}} in Task{237f4b5 #8 type=standard A=10192:app.ultimofoco}]
+01-01 17:58:54.613   551   551 I notification_cancel_all: [1000,551,app.ultimofoco,0,0,0,21,NULL]
+01-01 17:58:54.850   551  2191 I wm_create_activity: [0,54631264,9,app.ultimofoco/.MainActivity,NULL,NULL,NULL,268435456]
+01-01 17:58:54.850   551  2191 V SplashScreenExceptionList: SplashScreen checking exception for package app.ultimofoco (target sdk:34) -> false
+01-01 17:58:54.852   937   979 V WindowManagerShell: Transition requested: android.os.BinderProxy@5e9ec30 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.ultimo
+01-01 17:58:54.855   551  2191 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.ultimofoco/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 17:58:54.868   551   587 I am_proc_start: [0,5171,10192,app.ultimofoco,next-top-activity,{app.ultimofoco/app.ultimofoco.MainActivity}]
+01-01 17:58:54.868   551   587 I ActivityManager: Start proc 5171:app.ultimofoco/u0a192 for next-top-activity {app.ultimofoco/app.ultimofoco.MainActivity}
+01-01 17:58:54.889   551  1796 D CoreBackPreview: Window{f5f9cd5 u0 Splash Screen app.ultimofoco}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d8a3151, mPriority=0, mIsAnimationCallback=false}
+01-01 17:58:54.914  5171  5171 I app.ultimofoco: Using CollectorTypeCC GC.
+01-01 17:58:54.922  5171  5171 W app.ultimofoco: Unexpected CPU variant for x86: x86_64.
+01-01 17:58:54.922  5171  5171 W app.ultimofoco: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 17:58:54.941  5171  5171 E app.ultimofoco: Not starting debugger since process cannot load the jdwp agent.
+01-01 17:58:54.976   551  1796 I am_proc_bound: [0,5171,app.ultimofoco]
+01-01 17:58:54.978   551  1796 I wm_restart_activity: [0,54631264,9,app.ultimofoco/.MainActivity]
+01-01 17:58:54.979   551  1796 I wm_set_resumed_activity: [0,app.ultimofoco/.MainActivity,minimalResumeActivityLocked - onActivityStateChanged]
+01-01 17:58:55.051  5171  5171 D nativeloader: Configuring clns-6 for other apk /data/app/~~-hvOUIBCOxchnFR-_MFKfw==/app.ultimofoco-9ai00j6s0X2UqsnisUslRw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~-hvOUIBCOxchnFR-_MFKfw==/app
+01-01 17:58:55.083   551   575 V WindowManager: Sent Transition #11 createdAt=01-01 17:58:54.841 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.ult
+01-01 17:58:55.083   551   575 V WindowManager:     info={id=11 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{8e79b53 Task{c869819 #9 type=standard A=10192:app.ultimofoco}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0xef918d sb=Rect(0, 0 - 1080, 240
+01-01 17:58:55.094  5171  5171 V GraphicsEnvironment: ANGLE GameManagerService for app.ultimofoco: false
+01-01 17:58:55.094  5171  5171 V GraphicsEnvironment: app.ultimofoco is not listed in per-application setting
+01-01 17:58:55.242  5171  5171 W app.ultimofoco: Entry not found
+01-01 17:58:55.456  5171  5199 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.ultimofoco/app_webview/variations_seed_new"
+01-01 17:58:55.456  5171  5199 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.ultimofoco/app_webview/variations_seed"
+01-01 17:58:55.916   551   587 I am_proc_start: [0,5206,99001,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{app.ultimofoco/org.chromium.content.app.SandboxedProcessService0:0}]
+01-01 17:58:55.916   551   587 I ActivityManager: Start proc 5206:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {app.ultimofoco/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 17:58:56.167  5171  5171 I wm_on_create_called: [54631264,app.ultimofoco.MainActivity,performCreate,954]
+01-01 17:58:56.173  5171  5171 I wm_on_start_called: [54631264,app.ultimofoco.MainActivity,handleStartActivity,0]
+01-01 17:58:56.174  5171  5171 I wm_on_resume_called: [54631264,app.ultimofoco.MainActivity,RESUME_ACTIVITY,0]
+01-01 17:58:56.296  5171  5171 I wm_on_top_resumed_gained_called: [54631264,app.ultimofoco.MainActivity,topStateChangedWhenResumed]
+01-01 17:58:56.349   551  2214 D CoreBackPreview: Window{f511f0a u0 app.ultimofoco/app.ultimofoco.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@26ec3e5, mPriority=0, mIsAnimationCallba
+01-01 17:58:56.371   551   579 I input_focus: [Focus request f511f0a app.ultimofoco/app.ultimofoco.MainActivity,reason=UpdateInputWindows]
+01-01 17:58:57.134   551   665 I input_focus: [Focus entering f511f0a app.ultimofoco/app.ultimofoco.MainActivity (server),reason=Window became focusable. Previous reason: NOT_VISIBLE]
+01-01 17:58:57.245   551   569 W InputManager-JNI: Input channel object 'f5f9cd5 Splash Screen app.ultimofoco (client)' was disposed without first being removed with the input manager!
+01-01 17:58:57.250   551  1797 D CoreBackPreview: Window{f5f9cd5 u0 Splash Screen app.ultimofoco EXITING}: Setting back callback null
+01-01 17:58:57.776   551   575 I sysui_multi_action: [319,239,321,231,322,2243,325,162,757,761,758,7,759,1,806,app.ultimofoco,871,app.ultimofoco.MainActivity,904,com.android.shell,905,0,945,141,1320,4,1321,4]
+01-01 17:58:57.783   551   575 I wm_activity_launch_time: [0,54631264,app.ultimofoco/.MainActivity,2243]
+01-01 17:58:57.783   551   575 I ActivityTaskManager: Displayed app.ultimofoco/.MainActivity for user 0: +2s243ms
+01-01 17:58:57.805   551  1753 I ImeTracker: app.ultimofoco:b5ff7a8: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 17:58:57.808   551  1753 I ImeTracker: app.ultimofoco:b5ff7a8: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 17:58:57.845  1663  1663 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=
+01-01 17:58:58.518  1171  1171 D CarrierSvcBindHelper: onHandleForceStop: [app.ultimofoco]
+01-01 17:58:58.523  1171  1171 D CarrierSvcBindHelper: onHandleForceStop: [app.ultimofoco]
+01-01 17:58:59.011   551   611 I am_kill : [0,5265,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+01-01 17:58:59.683   551  1574 W ProcessStats: Tracking association SourceState{9774699 app.ultimofoco/10192 BTop #4914} whose proc state 2 is better than process ProcessState{57fe5a com.google.android.gms.persistent/10126 pkg=com.google.android.gms} proc stat
+01-01 17:59:00.668   551   551 I notification_cancel_all: [1000,551,app.ultimofoco,0,0,0,5,NULL]
+01-01 17:59:00.722  1844  2717 D MediaProvider: Deleted 0 Android/media items belonging to app.ultimofoco on /data/user/0/com.google.android.providers.media.module/databases/external.db
+01-01 17:59:00.723  1844  2717 D MediaGrants: Removed 0 media_grants for 0 user for app.ultimofoco. Reason: Package orphaned
+01-01 17:59:00.729   551   551 I notification_cancel_all: [1000,551,app.ultimofoco,0,0,0,5,NULL]
+01-01 17:59:01.105   551   585 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+01-01 17:59:01.205   952   952 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for app.ultimofoco for u0
+01-01 17:59:05.085   551   585 I am_pss  : [5171,10192,app.ultimofoco,87791616,59469824,0,254099456,0,2,7]
+01-01 17:59:06.879  1682  5403 I Icing   : doRemovePackageData app.ultimofoco
+01-01 17:59:06.888  1844  2717 D MediaProvider: Deleted 0 Android/media items belonging to app.ultimofoco on /data/user/0/com.google.android.providers.media.module/databases/external.db
+01-01 17:59:06.906  1844  2717 D MediaGrants: Removed 0 media_grants for 0 user for app.ultimofoco. Reason: Package orphaned
+01-01 17:59:07.283  5465  5553 I BugleDataModel: ForwardSyncBatchExecutor: Starting batch for messages. lowerBoundTimeMillis: -1, upperBoundTimeMillis: 1798826345740, maxMessagesToUpdate: 80, maxMessagesToScan: 4000, batchId: e68c0b69-0f21-4959-9158-ad161a9a89
+01-01 17:59:07.297   551  1574 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.messaging; callingUid: 10131; uidState: CEM ; uidBFSL: n/a; intent: Intent { cmp=com.google.android.apps.messaging/com.google.apps.tiktok
+01-01 17:59:07.562  5171  5180 I app.ultimofoco: Background concurrent copying GC freed 36041(2651KB) AllocSpace objects, 184(21MB) LOS objects, 49% free, 2672KB/5345KB, paused 40us,12us total 139.046ms
+01-01 17:59:19.787   551   585 I am_pss  : [5171,10192,app.ultimofoco,91219968,61091840,0,255737856,0,2,7]

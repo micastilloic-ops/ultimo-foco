@@ -1,0 +1,55 @@
+01-01 17:57:27.322   551   551 I notification_cancel_all: [1000,551,app.ultimofoco,0,0,0,5,NULL]
+01-01 17:57:35.096   551  3169 I am_anr  : [0,1544,com.google.android.gms.persistent,-1597325755,Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTr
+01-01 17:57:36.754   551  3169 I am_kill : [0,1544,com.google.android.gms.persistent,0,bg anr]
+01-01 17:57:38.485   551   633 I am_kill : [0,1712,com.google.android.apps.wellbeing,0,depends on provider com.google.android.gms/.chimera.container.GmsModuleProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+01-01 17:57:38.519   551   633 I am_kill : [0,3052,com.android.chrome,915,depends on provider com.google.android.gms/.chimera.container.GmsModuleProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+01-01 17:57:56.497   551   611 I am_kill : [0,4017,com.android.intentresolver,905,change com.android.intentresolver]
+01-01 17:57:58.558   551   611 I am_kill : [0,2570,com.google.android.gm,0,change com.google.android.gm]
+01-01 17:57:58.821   551   611 I am_kill : [0,4092,com.android.nfc,905,change com.android.nfc]
+01-01 17:58:06.807   551   551 I notification_cancel_all: [1000,551,app.ultimofoco,0,0,0,21,NULL]
+01-01 17:58:07.664   551  2192 I wm_create_activity: [0,263738686,8,app.ultimofoco/.MainActivity,NULL,NULL,NULL,268435456]
+01-01 17:58:07.664   551  2192 V SplashScreenExceptionList: SplashScreen checking exception for package app.ultimofoco (target sdk:34) -> false
+01-01 17:58:07.694   551  2192 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.ultimofoco/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 17:58:07.735   937   979 V WindowManagerShell: Transition requested: android.os.BinderProxy@9899f96 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.ultimo
+01-01 17:58:08.089   551   587 I am_proc_start: [0,4493,10192,app.ultimofoco,next-top-activity,{app.ultimofoco/app.ultimofoco.MainActivity}]
+01-01 17:58:08.089   551   587 I ActivityManager: Start proc 4493:app.ultimofoco/u0a192 for next-top-activity {app.ultimofoco/app.ultimofoco.MainActivity}
+01-01 17:58:08.129   551  1003 D CoreBackPreview: Window{bba8a40 u0 Splash Screen app.ultimofoco}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4829078, mPriority=0, mIsAnimationCallback=false}
+01-01 17:58:08.512  4493  4493 I app.ultimofoco: Using CollectorTypeCC GC.
+01-01 17:58:08.524  4493  4493 W app.ultimofoco: Unexpected CPU variant for x86: x86_64.
+01-01 17:58:08.524  4493  4493 W app.ultimofoco: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 17:58:08.532  4493  4493 E app.ultimofoco: Not starting debugger since process cannot load the jdwp agent.
+01-01 17:58:08.614   551  1050 I am_proc_bound: [0,4493,app.ultimofoco]
+01-01 17:58:08.615   551  1050 I wm_restart_activity: [0,263738686,8,app.ultimofoco/.MainActivity]
+01-01 17:58:08.620   551  1050 I wm_set_resumed_activity: [0,app.ultimofoco/.MainActivity,minimalResumeActivityLocked - onActivityStateChanged]
+01-01 17:58:08.820  4493  4493 D nativeloader: Configuring clns-6 for other apk /data/app/~~-hvOUIBCOxchnFR-_MFKfw==/app.ultimofoco-9ai00j6s0X2UqsnisUslRw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~-hvOUIBCOxchnFR-_MFKfw==/app
+01-01 17:58:08.846  4493  4493 V GraphicsEnvironment: ANGLE GameManagerService for app.ultimofoco: false
+01-01 17:58:08.847  4493  4493 V GraphicsEnvironment: app.ultimofoco is not listed in per-application setting
+01-01 17:58:09.260   551   575 V WindowManager: Sent Transition #9 createdAt=01-01 17:58:07.631 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.ulti
+01-01 17:58:09.260   551   575 V WindowManager:     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{81509b1 Task{237f4b5 #8 type=standard A=10192:app.ultimofoco}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x7cbaf35 sb=Rect(0, 0 - 1080, 240
+01-01 17:58:09.327  4493  4493 W app.ultimofoco: Entry not found
+01-01 17:58:09.750  4493  4531 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.ultimofoco/app_webview/variations_seed_new"
+01-01 17:58:09.750  4493  4531 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.ultimofoco/app_webview/variations_seed"
+01-01 17:58:10.497  1225  1266 D ModelWriter: removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=2 removedPackages=[com.android.nfc] removedComponents=[]]
+01-01 17:58:10.572   551   587 I am_proc_start: [0,4538,99000,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{app.ultimofoco/org.chromium.content.app.SandboxedProcessService0:0}]
+01-01 17:58:10.578   551   587 I ActivityManager: Start proc 4538:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {app.ultimofoco/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 17:58:12.412  4493  4493 I wm_on_create_called: [263738686,app.ultimofoco.MainActivity,performCreate,3373]
+01-01 17:58:12.412  4493  4493 I wm_on_start_called: [263738686,app.ultimofoco.MainActivity,handleStartActivity,0]
+01-01 17:58:12.426  4493  4493 I wm_on_resume_called: [263738686,app.ultimofoco.MainActivity,RESUME_ACTIVITY,0]
+01-01 17:58:12.952  4493  4493 I wm_on_top_resumed_gained_called: [263738686,app.ultimofoco.MainActivity,topStateChangedWhenResumed]
+01-01 17:58:13.080   551   852 D CoreBackPreview: Window{ac57d8a u0 app.ultimofoco/app.ultimofoco.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2c1f0b8, mPriority=0, mIsAnimationCallba
+01-01 17:58:13.086   551   579 I input_focus: [Focus request ac57d8a app.ultimofoco/app.ultimofoco.MainActivity,reason=UpdateInputWindows]
+01-01 17:58:14.385   551   575 I sysui_multi_action: [319,1635,321,1551,322,6744,325,115,757,761,758,7,759,1,806,app.ultimofoco,871,app.ultimofoco.MainActivity,904,com.android.shell,905,0,945,1009,1320,4,1321,4]
+01-01 17:58:14.410   551   575 I wm_activity_launch_time: [0,263738686,app.ultimofoco/.MainActivity,6744]
+01-01 17:58:14.411   551   575 I ActivityTaskManager: Displayed app.ultimofoco/.MainActivity for user 0: +6s744ms
+01-01 17:58:14.422   551   665 I input_focus: [Focus entering ac57d8a app.ultimofoco/app.ultimofoco.MainActivity (server),reason=Window became focusable. Previous reason: NOT_VISIBLE]
+01-01 17:58:14.612   551   633 W InputManager-JNI: Input channel object 'bba8a40 Splash Screen app.ultimofoco (client)' was disposed without first being removed with the input manager!
+01-01 17:58:14.646   551   852 I ImeTracker: app.ultimofoco:c9c53e11: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 17:58:14.647   551   852 I ImeTracker: app.ultimofoco:c9c53e11: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 17:58:14.726  1663  1663 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=
+01-01 17:58:16.572  1171  1171 D CarrierSvcBindHelper: onHandleForceStop: [app.ultimofoco]
+01-01 17:58:17.981   551   551 I notification_cancel_all: [1000,551,app.ultimofoco,0,0,0,5,NULL]
+01-01 17:58:18.151   551   585 I am_pss  : [4493,10192,app.ultimofoco,79543296,58834944,0,233451520,2,2,4]
+01-01 17:58:18.934  4493  4506 I app.ultimofoco: Background concurrent copying GC freed 34532(2552KB) AllocSpace objects, 184(21MB) LOS objects, 49% free, 2725KB/5451KB, paused 28us,13us total 310.908ms
+01-01 17:58:28.002   551   585 I am_pss  : [4493,10192,app.ultimofoco,64694272,37187584,0,225968128,0,2,10]
+01-01 17:58:32.470  1682  3469 I Icing   : doRemovePackageData app.ultimofoco
+01-01 17:58:33.410   952   952 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for app.ultimofoco for u0
