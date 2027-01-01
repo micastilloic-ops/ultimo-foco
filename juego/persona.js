@@ -98,7 +98,8 @@ function crest(x,cx,cy,r,K){x.save();x.translate(cx,cy);x.lineJoin='round';const
  x.restore()}
 // ---------- rasgos ----------
 function identity(k){const s=((k.num||3)*131+(k.skin&4095)*7+(k.hc&4095)*3+(k.eye&1023)+(k.hair||'').length*977)|0,R=hairRng(s),v=(a,b)=>a+(b-a)*R(),f=k.fem?1:0,old=k.mark==='arrugas'?1:0,o={fem:f?v(.62,.90):v(-.34,-.05),mand:f?v(-.75,-.2):v(-.55,.45),ment:f?v(-.7,.05):v(-.55,.35),narL:f?v(-.95,-.15):v(-.7,.25),narA:f?v(-.75,.05):v(-.55,.45),ojo:v(.10,.70)+(f?.2:0)-(k.sharp?.25:0),sep:v(-.4,.45),lab:f?v(-.1,.8):v(-.5,.5),mej:v(-.15,.5),cara:v(-.5,.45),rasg:k.sharp?v(.35,.75):v(-.35,.35),pomo:v(-.3,.55),frente:v(-.4,.4),puente:v(-.4,.45),edad:old?.95:-.42};
- if((k.w||1)>1.12){o.mej+=.35;o.cara+=.35}return Object.assign(o,k.cara||{})}
+ if((k.w||1)>1.12){o.mej+=.35;o.cara+=.35}// rasgos más marcados, para que no haya dos caras iguales
+ for(const q of['mand','ment','narL','narA','sep','lab','cara','pomo','frente','puente'])o[q]=clamp(o[q]*1.45,-1,1);return Object.assign(o,k.cara||{})}
 const BOOTS=0x17191f;
 // ---------- persona ----------
 const LODD=()=>Q.tier>5?[1.3,5.5]:Q.tier>2?[2.2,8.5]:[3.8,16],NEAR=[];

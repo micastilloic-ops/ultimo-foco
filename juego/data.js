@@ -20,7 +20,7 @@ const LOOK={
  dani:{skin:0xf1c7a3,hair:'tazon',hc:0xc7974a,eye:0x3b82f6,h:.91,mark:'tirita'},
  lia:{skin:0xe7b48c,hair:'bob',hc:0x4b2a5e,eye:0x3b82f6,acc:'cascos',accC:0xff7a4d,fem:1,h:.96},
  sira:{skin:0x8a5a3c,hair:'trenzas',hc:0x2b1c1c,eye:0xe4572e,fem:1,sharp:1,h:.97,acc:'pendiente',accC:0xffc93c},
- tomas:{skin:0xf3cba5,hair:'corto',hc:0x7a5230,w:1.30,h:1.0,eye:0x5b7f3a},
+ tomas:{skin:0xf3cba5,hair:'rapado',hc:0x7a5230,w:1.30,h:1.0,eye:0x5b7f3a},
  amara:{skin:0x7a4c34,hair:'monos',hc:0xf2e9dc,eye:0x8b5cf6,fem:1,h:1.08,w:1.06},
  candela:{skin:0xf5cdb0,hair:'coletas',hc:0xf07f2a,eye:0xb45309,fem:1,sharp:1,h:.95},
  goyo:{skin:0xf0c8a0,hair:'tazon',hc:0x8a6a3a,eye:0x6b8e23,acc:'gorra',accC:0x6b7f3f,h:1.07,w:.94},
