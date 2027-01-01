@@ -112,7 +112,7 @@ async function duel(o,e){ // o lleva el balón, e intenta quitarlo
 const pick=a=>a[rnd(a.length)|0];
 
 // vuelo simulado hasta un punto; al llegar conserva su velocidad
-function flyTo(Q,sp,o={}){const b=M.ball,P=[b.x,b.y,b.z],T=Math.max(.1,Math.hypot(Q[0]-P[0],Q[1]-P[1],Q[2]-P[2])/sp),w=o.spin||[0,0,0];b.hot=o.hot||0;[b.vx,b.vy,b.vz]=solveKick(P,Q,T,w,b.hot);[b.wx,b.wy,b.wz]=w;M.live=0;return new Promise(r=>M.flight={t:0,T,Q,r})}
+function flyTo(Q,sp,o={}){const b=M.ball,P=[b.x,b.y,b.z],T=Math.max(.1,Math.hypot(Q[0]-P[0],Q[1]-P[1],Q[2]-P[2])/sp),w=o.spin||[0,0,0];b.hot=o.hot||0;b.toca(norm(sub(Q,P)),.30);[b.vx,b.vy,b.vz]=solveKick(P,Q,T,w,b.hot);[b.wx,b.wy,b.wz]=w;M.live=0;return new Promise(r=>M.flight={t:0,T,Q,r})}
 async function shoot(o,ai){
  const g=goalOf(o.t),dg=Math.hypot(o.x,o.z-g.z),opp=1-o.t,b=M.ball,s0=sgn(o.t);M.state='seq';o.vx=o.vz=0;o.face=Math.atan2(g.x-o.x,g.z-o.z);M.postSeen=0;
  let x=null,lob=0,q=.5,ax=0,ay=.4;const gk=M.ps.find(p=>p.t===opp&&p.gk)||null,rv=gk||M.ps.filter(p=>p.t===opp).sort((a,c)=>dist(a,o)-dist(c,o))[0],df=clamp(1.08-(Math.max(0,dg-12))/46,.42,1.08);hudMode('none');
@@ -241,7 +241,7 @@ function stepPlay(dt){
     steer(p,clamp(x,-hw+1.5,hw-1.5),z,sp*(Math.hypot(p.x-x,p.z-z)>6?.95:.6),dt)}}
   p.x=clamp(p.x+p.vx*dt,-hw-.6,hw+.6);p.z=clamp(p.z+p.vz*dt,-hl-.4,hl+.4);const v=Math.hypot(p.vx,p.vz);if(v>.5){const f=Math.atan2(p.vx,p.vz);let d=((f-p.face+Math.PI*3)%(Math.PI*2))-Math.PI;p.face+=d*(1-Math.exp(-12*dt))}else if(p!==o&&p!==me){const f=Math.atan2(b.x-p.x,b.z-p.z),d=((f-p.face+Math.PI*3)%(Math.PI*2))-Math.PI;p.face+=d*(1-Math.exp(-4*dt))}
  }
- for(let i=0;i<M.ps.length;i++)for(let j=i+1;j<M.ps.length;j++){const a=M.ps[i],c=M.ps[j],d=dist(a,c);if(d>0&&d<.72){const ma=a.st[5],mc=c.st[5],u=(.72-d)/d,x=(c.x-a.x)*u,z=(c.z-a.z)*u,k=mc/(ma+mc);a.x-=x*k;a.z-=z*k;c.x+=x*(1-k);c.z+=z*(1-k);const nx=(c.x-a.x)/d,nz=(c.z-a.z)/d,vr=(c.vx-a.vx)*nx+(c.vz-a.vz)*nz;if(vr<0){a.vx+=nx*vr*k*.7;a.vz+=nz*vr*k*.7;c.vx-=nx*vr*(1-k)*.7;c.vz-=nz*vr*(1-k)*.7}}}
+ for(let i=0;i<M.ps.length;i++)for(let j=i+1;j<M.ps.length;j++){const a=M.ps[i],c=M.ps[j],d=dist(a,c);if(d>0&&d<.72){const ma=a.st[5],mc=c.st[5],u=(.72-d)/d,x=(c.x-a.x)*u,z=(c.z-a.z)*u,k=mc/(ma+mc);a.x-=x*k;a.z-=z*k;c.x+=x*(1-k);c.z+=z*(1-k);const nx=(c.x-a.x)/d,nz=(c.z-a.z)/d,vr=(c.vx-a.vx)*nx+(c.vz-a.vz)*nz;if(vr<0){if(vr<-1.4&&dt>0){sacude(a.ch,-nx,-nz,-vr*.8);sacude(c.ch,nx,nz,-vr*.8)}a.vx+=nx*vr*k*.7;a.vz+=nz*vr*k*.7;c.vx-=nx*vr*(1-k)*.7;c.vz-=nz*vr*(1-k)*.7}}}
  // balón
  if(M.jaula)for(const p of M.ps){p.x=clamp(p.x,-hw+.35,hw-.35);p.z=clamp(p.z,-hl+.35,hl-.35)}
  if(M.jaula&&!o){for(const[a,v,l]of[['x','vx',hw],['z','vz',hl]]){const sg=Math.sign(b[a]);if(Math.abs(b[a])>l-BR&&b[v]*sg>0&&!(a==='z'&&Math.abs(b.x)<M.gw-.05&&b.y<M.gh)){const f=Math.abs(b[v]);b[a]=sg*(l-BR);b[v]*=-.66;if(f>2)Snd.play('post',.35)}}}
@@ -255,7 +255,7 @@ function stepPlay(dt){
   if(b.to&&(b.to.stun>0||b.speed()<2.2))b.to=null;
   choque(b);let best=null,bd=9;const bs=b.speed();for(const p of M.ps){if(p.stun>0||p.cool>0||b.y>(p.gk?2.3:1.75))continue;const d=dist(p,b),r=b.to===p?1.35:p.gk?1.45:b.to&&p.t!==b.to.t?.72:.95;if(d<r&&(b.free<=0||p===b.to)&&d<bd){bd=d;best=p}}
   if(best){const st=best.t!==b.last;// un balón muy rápido no se controla: rebota en el cuerpo
-   if(bs>19&&best!==b.to&&!best.gk){const n=norm([b.x-best.x,0,b.z-best.z]),vn=b.vx*n[0]+b.vz*n[2];if(vn<0){b.vx-=1.35*vn*n[0];b.vz-=1.35*vn*n[2]}b.vx*=.42;b.vz*=.42;b.vy=rnd(1,3.2);best.cool=.35;b.last=best.t;b.lt=best;b.to=null;Snd.play('touch');return}
+   if(bs>19&&best!==b.to&&!best.gk){const n=norm([b.x-best.x,0,b.z-best.z]),vn=b.vx*n[0]+b.vz*n[2];if(vn<0){b.vx-=1.35*vn*n[0];b.vz-=1.35*vn*n[2]}b.vx*=.42;b.vz*=.42;b.vy=rnd(1,3.2);sacude(best.ch,-n[0],-n[2],5);best.cool=.35;b.last=best.t;b.lt=best;b.to=null;Snd.play('touch');return}
    if(b.y>1.25&&!best.gk){best.ch.set('cabeza');best.cool=.3;b.vx*=.25;b.vz*=.25;b.vy=-1.5;b.free=0;b.last=best.t;b.lt=best;b.to=best;Snd.play('touch');return}
    give(best);best.imm=Math.max(best.imm,st?.6:.35);if(st&&best.t===0&&!best.gk){tide(0,8);radio(`¡${best.n} intercepta!`);if(++M.steals>=2&&M.cfg.goal==='robar')return void finish(true)}return}
   if(!M.jaula&&(Math.abs(b.x)>hw+BR||Math.abs(b.z)>hl+BR)){M.dead=.55;b.to=null}}
@@ -287,6 +287,8 @@ function syncEnts(dt=0){for(const p of M.ps){const c=p.ch;c.hold=p.gk&&M.ball.ow
  M.ballP.M=b.matrix();const m=M.me,pl=M.state==='play';M.ring.hide=!pl;M.ring.M=TRS(m.x,.05,m.z,1,1,1,R.time*1.6);
  // el césped se dobla bajo los pies y el balón
  R.bend=[[b.x,0,b.z,.32]];M.ps.map(p=>[p,Math.hypot(p.x-R.cam.t[0],p.z-R.cam.t[2])]).sort((a,c)=>a[1]-c[1]).slice(0,3).forEach(([p])=>R.bend.push([p.x,0,p.z,.42]));
+ R.pisa=pisadas(M.ps.map(p=>p.ch).filter(c=>c.dist<22),0);if(b.y<.35)R.pisa.push([b.x,b.z,.26,.9,b.vx*.05,b.vz*.05]);
+ if(dt>0&&!M.paused){const mv=M.ps.filter(p=>Math.abs(p.x)>M.hw-2||p.ch.dist<4).map(p=>[p.x,p.z,p.vx,p.vz,.3,0]);for(const t of SU.telas){const o=t.ond;if(o){if(Math.abs(o[2]-R.cam.t[2])>46)continue;const s=R.time*2.1+o[3],a=Math.sin(s)*(.20+.35*R.cheer),e=Math.cos(s*.5)*.14,m=trRot(o[0],o[1],o[2],a,0,e);o[4].M=m;t.mueve(q=>{const k=q.k0??(q.k0=4.75-q.y),L=3.55-k;q.px=q.x;q.py=q.y;q.pz=q.z;q.x=m[12]+m[4]*L;q.y=m[13]+m[5]*L;q.z=m[14]+m[6]*L})}t.step(Math.min(dt,.05),o?[]:mv,o?null:b)}}
  for(const p of M.ps)if(p.ch.foot&&p.ch.sp>4.5&&p.ch.dist<16){burst(p.x,.04,p.z,p===m&&p.run?4:2,{c:polvo(0),dust:1,sp:1.3,up:1.5,g:7,size:.04,life:.5,a:.9});if(p===m)Snd.play('step')}
  const q=pl&&b.own===m&&!m.gk?aimTarget(m):null;M.mk.hide=!q;if(q)M.mk.M=TRS(q.x,2.05+Math.sin(R.time*6)*.08,q.z,.8,undefined,undefined,R.time*3)}
 function stepBall(dt){const b=M.ball,f=M.flight;if(f){let r=Math.min(dt,f.T-f.t);f.t+=dt;while(r>1e-5){const h=Math.min(r,1/90);b.fly(h);r-=h}b.spinRot(dt);if(f.t>=f.T){[b.x,b.y,b.z]=f.Q;M.flight=null;f.r()}}else if(M.live)b.step(dt)}

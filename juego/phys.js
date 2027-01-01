@@ -4,7 +4,9 @@
 const BR=.125,GRAV=9.81,AIRK=.5*1.2*Math.PI*.11*.11/.43,MAGK=AIRK*.11;
 const dragC=v=>lerp(.44,.19,sstep(8,17,v));
 class Ball{
- constructor(){this.x=0;this.y=BR;this.z=0;this.vx=this.vy=this.vz=0;this.wx=this.wy=this.wz=0;this.rot=[1,0,0,0,1,0,0,0,1];this.posts=[];this.box=null;this.nets=[];this.ev=null;this.hot=0;this.air=0}
+ constructor(){this.x=0;this.y=BR;this.z=0;this.vx=this.vy=this.vz=0;this.wx=this.wy=this.wz=0;this.rot=[1,0,0,0,1,0,0,0,1];this.posts=[];this.box=null;this.nets=[];this.ev=null;this.hot=0;this.air=0;this.sq=this.sv=0;this.sn=[0,1,0]}
+ // el cuero se aplasta contra lo que golpea y recupera con un par de temblores
+ toca(n,k){if(k<Math.abs(this.sq)*.6)return;this.sq=Math.min(.34,k);this.sv=0;this.sn=n}
  speed(){return Math.hypot(this.vx,this.vy,this.vz)}
  stop(){this.vx=this.vy=this.vz=this.wx=this.wy=this.wz=0}
  // fuerzas del vuelo: gravedad, resistencia del aire y efecto (Magnus). hot>0 = supertiro, apenas le afecta el peso
@@ -16,19 +18,19 @@ class Ball{
   if(roll){this.y=BR;this.vy=0;this.air=0;
    const sx=this.vx+this.wz*BR,sz=this.vz-this.wx*BR,s=Math.hypot(sx,sz);if(s>.02){const j=Math.min(s/2.5,.55*GRAV*h)/s;this.vx-=sx*j;this.vz-=sz*j;this.wz-=1.5*sx*j/BR;this.wx+=1.5*sz*j/BR}
    const v=Math.hypot(this.vx,this.vz);if(v>0){const d=Math.min(v,(.85+.035*v+AIRK*.4*v*v)*h),f=(v-d)/v;this.vx*=f;this.vz*=f;this.wx*=f;this.wz*=f}this.wy*=Math.exp(-2.2*h);this.x+=this.vx*h;this.z+=this.vz*h}
-  else{this.fly(h);this.air+=h;if(this.y<BR&&this.vy<0){const vn=-this.vy,e=clamp(.72-.014*vn,.46,.7);this.y=BR;this.vy=vn*e;
+  else{this.fly(h);this.air+=h;if(this.y<BR&&this.vy<0){const vn=-this.vy,e=clamp(.72-.014*vn,.46,.7);this.y=BR;this.vy=vn*e;if(vn>1.2)this.toca([0,1,0],vn*.026);
     // el roce en el bote cambia velocidad por giro
     const sx=this.vx+this.wz*BR,sz=this.vz-this.wx*BR,s=Math.hypot(sx,sz);if(s>.01){const j=Math.min(s/2.5,.5*(1+e)*vn)/s;this.vx-=sx*j;this.vz-=sz*j;this.wz-=1.5*sx*j/BR;this.wx+=1.5*sz*j/BR}
     if(vn>.9&&this.ev)this.ev('bounce',clamp(vn/9,.1,1));if(this.vy<.5)this.vy=0}}
   for(const p of this.posts)this.capsule(p);
   if(this.box){const b=this.box;for(const[k,v,l]of[['x','vx',b.x],['z','vz',b.z]]){const s=Math.sign(this[k]);if(Math.abs(this[k])>l-BR&&this[v]*s>0){if(this.y<b.h+.05){this[k]=s*(l-BR);const f=Math.abs(this[v]);this[v]*=-.55;this.vx*=k==='x'?1:.85;this.vz*=k==='z'?1:.85;if(f>1.5&&this.ev)this.ev('board',clamp(f/14,.1,1))}else if(Math.abs(this[k])>l+3){this[k]=s*(l+3);this[v]*=-.3}}}}
   for(const n of this.nets)n.hit(this,h)}
- capsule(p){const[a,b,r]=p,d=sub(b,a),l=dot3(d,d),q=[this.x-a[0],this.y-a[1],this.z-a[2]],t=clamp(dot3(q,d)/l,0,1),n=[q[0]-d[0]*t,q[1]-d[1]*t,q[2]-d[2]*t],k=Math.hypot(...n),R0=r+BR;if(k>=R0||k<1e-5)return;const u=n.map(v=>v/k),vn=this.vx*u[0]+this.vy*u[1]+this.vz*u[2];this.x+=u[0]*(R0-k);this.y+=u[1]*(R0-k);this.z+=u[2]*(R0-k);
+ capsule(p){const[a,b,r]=p,d=sub(b,a),l=dot3(d,d),q=[this.x-a[0],this.y-a[1],this.z-a[2]],t=clamp(dot3(q,d)/l,0,1),n=[q[0]-d[0]*t,q[1]-d[1]*t,q[2]-d[2]*t],k=Math.hypot(...n),R0=r+BR;if(k>=R0||k<1e-5)return;const u=n.map(v=>v/k),vn=this.vx*u[0]+this.vy*u[1]+this.vz*u[2];if(vn<-2)this.toca(u,-vn*.02);this.x+=u[0]*(R0-k);this.y+=u[1]*(R0-k);this.z+=u[2]*(R0-k);
   if(vn<0){const j=-(1+.7)*vn;this.vx+=u[0]*j;this.vy+=u[1]*j;this.vz+=u[2]*j;this.wx*=.6;this.wy*=.6;this.wz*=.6;if(vn<-1.2&&this.ev)this.ev('post',clamp(-vn/16,.2,1))}}
- spinRot(dt){const w=Math.hypot(this.wx,this.wy,this.wz),a=w*dt;if(a<1e-5)return;const x=this.wx/w,y=this.wy/w,z=this.wz/w,c=Math.cos(a),s=Math.sin(a),t=1-c,m=[t*x*x+c,t*x*y+s*z,t*x*z-s*y,t*x*y-s*z,t*y*y+c,t*y*z+s*x,t*x*z+s*y,t*y*z-s*x,t*z*z+c],r=this.rot,o=[];
+ spinRot(dt){{const h=Math.min(dt,.033)/3;for(let i=0;i<3;i++){this.sv+=(-this.sq*5200-this.sv*26)*h*.5;this.sq+=this.sv*h*.5}if(Math.abs(this.sq)<.002&&Math.abs(this.sv)<.05)this.sq=this.sv=0}const w=Math.hypot(this.wx,this.wy,this.wz),a=w*dt;if(a<1e-5)return;const x=this.wx/w,y=this.wy/w,z=this.wz/w,c=Math.cos(a),s=Math.sin(a),t=1-c,m=[t*x*x+c,t*x*y+s*z,t*x*z-s*y,t*x*y-s*z,t*y*y+c,t*y*z+s*x,t*x*z+s*y,t*y*z-s*x,t*z*z+c],r=this.rot,o=[];
   for(let i=0;i<3;i++)for(let j=0;j<3;j++)o[i*3+j]=m[j]*r[i*3]+m[3+j]*r[i*3+1]+m[6+j]*r[i*3+2];const X=norm(o.slice(0,3)),Y0=o.slice(3,6),d=dot3(X,Y0),Y=norm(sub(Y0,X.map(v=>v*d))),Z=cross(X,Y);this.rot=[...X,...Y,...Z]}
  // a mucha velocidad el balón se estira en la dirección del vuelo, como en la animación dibujada
- matrix(){const r=this.rot.slice(),v=this.speed(),k=(this.hot?.55:.38)*sstep(15,34,v);if(k>.01){const d=[this.vx/v,this.vy/v,this.vz/v];for(let i=0;i<9;i+=3){const q=r[i]*d[0]+r[i+1]*d[1]+r[i+2]*d[2];for(let j=0;j<3;j++)r[i+j]=(r[i+j]+d[j]*q*(k*1.35))*(1-k*.28)}}return new Float32Array([r[0],r[1],r[2],0,r[3],r[4],r[5],0,r[6],r[7],r[8],0,this.x,this.y,this.z,1])}
+ matrix(){const r=this.rot.slice(),v=this.speed(),k=(this.hot?.55:.38)*sstep(15,34,v);if(k>.01){const d=[this.vx/v,this.vy/v,this.vz/v];for(let i=0;i<9;i+=3){const q=r[i]*d[0]+r[i+1]*d[1]+r[i+2]*d[2];for(let j=0;j<3;j++)r[i+j]=(r[i+j]+d[j]*q*(k*1.35))*(1-k*.28)}}{const q0=clamp(this.sq,-.25,.34);if(Math.abs(q0)>.003){const d=this.sn;for(let i=0;i<9;i+=3){const q=r[i]*d[0]+r[i+1]*d[1]+r[i+2]*d[2];for(let j=0;j<3;j++)r[i+j]=(r[i+j]-d[j]*q*q0*1.45)*(1+q0*.45)}}}return new Float32Array([r[0],r[1],r[2],0,r[3],r[4],r[5],0,r[6],r[7],r[8],0,this.x,this.y,this.z,1])}
  // giro que corresponde a rodar sin deslizar
  rollSpin(k=1){this.wx=this.vz/BR*k;this.wz=-this.vx/BR*k}
 }

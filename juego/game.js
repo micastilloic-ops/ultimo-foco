@@ -76,6 +76,7 @@ function camRoom(x,y,z,a,D){const sx=Math.sin(a),sz=Math.cos(a);for(let d=.6;d<=
 function hubCam(k){R.closeR=1.35;R.nearY=0;$('bR').classList.remove('dim');const tall=W<H,D0=HB.room?3.9:tall?5.9:5,h0=HB.y||0,a=HB.yaw+Math.PI,free=Math.max(HB.room?1.3:2.3,camRoom(HB.x,1.6,HB.z,a,D0));HB.cd=k===1||free<HB.cd?free:lerp(HB.cd||free,free,Math.min(1,k*.5));const d=HB.cd,near=1-clamp(d/D0,0,1);let y=h0+(HB.room?2.15:tall?2.75:2.3)+near*.55;const e=[HB.x+Math.sin(a)*d,y,HB.z+Math.cos(a)*d];if(!HB.room)e[1]=Math.max(e[1],Math.max(hgt(e[0],e[2]),-.6)+.7);const t=[HB.x+Math.sin(HB.yaw)*2.2,h0+(tall?1.25:1.15),HB.z+Math.cos(HB.yaw)*2.2];const kk=free<Math.hypot(R.cam.e[0]-HB.x,R.cam.e[2]-HB.z)-.3?Math.min(1,k*3):k;for(let i=0;i<3;i++){R.cam.e[i]=lerp(R.cam.e[i],e[i],kk);R.cam.t[i]=lerp(R.cam.t[i],t[i],k)}R.cam.fov=HB.room?1.02:.95}
 const turn=(f,to,k)=>{const e=((to-f+Math.PI*3)%(Math.PI*2))-Math.PI;return f+e*k};
 // choque con casas (cajas) y objetos (círculos)
+function chocaCon(x,z,r,cols,boxes){const a=HB.cols,b=HB.boxes;HB.cols=cols;HB.boxes=boxes;const q=collide(x,z,r);HB.cols=a;HB.boxes=b;return q}
 function collide(x,z,r=.34){for(const b of HB.boxes||[]){const dx=x-b[0],dz=z-b[1],px=b[2]+r-Math.abs(dx),pz=b[3]+r-Math.abs(dz);if(px>0&&pz>0){if(px<pz)x+=Math.sign(dx||1)*px;else z+=Math.sign(dz||1)*pz}}for(const[c,d,q]of HB.cols){const ex=x-c,ez=z-d,l=Math.hypot(ex,ez),m=q+r;if(l<m&&l>0){x=c+ex/l*m;z=d+ez/l*m}}return[x,z]}
 const okWalk=(x,z)=>{if(!hubOk(x,z)||hgt(x,z)<-.3&&!onPier(x,z))return false;const[a,b]=collide(x,z,.25);return Math.hypot(a-x,b-z)<.02};
 function stepLife(dt){ // fauna y paseantes
@@ -97,6 +98,7 @@ function stepHub(dt){
  if(Math.hypot(HB.vx,HB.vz)>.3)HB.face=turn(HB.face,Math.atan2(HB.vx,HB.vz),1-Math.exp(-12*dt));me.x=x;me.z=z;me.y=HB.y;me.face=HB.face;
  if(me.foot&&rv>.8){Snd.play('step',rv>4?1.4:.8);if(!HB.room&&rv>4)burst(x,HB.y+.04,z,3,{c:HB.y<-.12?0xe6d3a6:hub_onGrass(x,z)?0x587f33:0xcfc4b0,dust:1,sp:.9,up:1,g:4,size:.07,life:.5,a:.5});if(HB.y<-.42)burst(x,-.5,z,9,{c:0xdff4fb,dust:1,sp:1.6,up:2.2,g:9,size:.07,life:.6,a:.8})}
  R.bend=[[x,0,z,.45]];if(!HB.room)for(const b of HB.beasts)if(R.bend.length<4&&Math.hypot(b.x-x,b.z-z)<14)R.bend.push([b.x,0,b.z,.35]);
+ if(!HB.room){const mv=[[x,z,(HB.vx),(HB.vz),.30,HB.y]];for(const w of HB.walk)mv.push([w.c.x,w.c.z,w.vx||0,w.vz||0,.3,w.c.y||0]);for(const b of HB.beasts)if(Math.hypot(b.x-x,b.z-z)<20){const s=b.sp||0;mv.push([b.x,b.z,Math.sin(b.face)*s,Math.cos(b.face)*s,.22,b.y||0])}if(rv<.3){mv[0][2]=mv[0][3]=0}SU.step(Math.min(dt,.05),mv,x,z)}R.pisa=HB.room?[]:pisadas(R.chars.filter(c=>c.hum&&c.dist<15),0);
  hubCam(1-Math.exp(-7*dt));R.gy=HB.room?0:HB.y;
  let near=null,nd=9;for(const i of HB.it){const d=Math.hypot(i.x-HB.x,i.z-HB.z);if(d<i.r&&d-(i.b?.4:0)<nd){nd=d;near=i}if(i.ch&&!i.mv&&!i.act)i.ch.face=turn(i.ch.face,d<4?Math.atan2(HB.x-i.x,HB.z-i.z):i.f0,1-Math.exp(-5*dt))}
  HB.near=near;const b=$('bA');b.classList.toggle('dim',!near);b.firstChild.textContent=near&&near.label?near.label.toUpperCase():'—';

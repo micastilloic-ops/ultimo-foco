@@ -129,7 +129,7 @@ class Char{
  gesture(m){let ch=0;for(let i=0;i<5;i++)ch=Math.max(ch,Math.abs(this.G[i]-m.G[i]));if(ch<.012)return;const P0=this.fs.P,N0=this.fs.N,P=GP,N=GN;P.set(P0);N.set(N0);for(let q=0;q<5;q++){const w=this.G[q];m.G[q]=w;if(Math.abs(w)<.004)continue;const D=GD[q],d=D.d,n=D.n,s=w*D.s,t=w/127;for(let i=0,e=d.length;i<e;i++){const v=d[i];if(v)P[i]+=v*s;const z=n[i];if(z)N[i]+=z*t}}
   const b=m.hb,f=new Float32Array(b),i32=new Int32Array(b),S=m.src,hs=this.hs,hx=hs*this.hw;for(let i=0;i<m.nh;i++){const a=S[i*2]*3,s=S[i*2+1],o=i*8;f[o]=P[a]*s*hx;f[o+1]=HO[1]+P[a+1]*hs;f[o+2]=HO[2]+P[a+2]*hs;let x=N[a],y=N[a+1],w=N[a+2];const l=511/(Math.sqrt(x*x+y*y+w*w)||1);i32[o+3]=(Math.round(x*s*l)&1023)|(Math.round(y*l)&1023)<<10|(Math.round(w*l)&1023)<<20}
   gl.bindBuffer(gl.ARRAY_BUFFER,m.vb);gl.bufferSubData(gl.ARRAY_BUFFER,0,b)}
- set(a){if(this.act!==a){this.act=a;this.at=0}return this}
+ set(a){if(this.act!==a){if(a==='caido'&&this.w[1][15]&&!this.hide&&(!this.rag||this.rag.out)){const G=this.gol||[0,0,0,0],s=Math.sin(this.face),c=Math.cos(this.face),k=Math.min(2.6,Math.hypot(this.vx,this.vz)),b=this.dist<40?1:0;if(b)this.rag=new Derrumbe(this,-s*1.5+this.vx*.12+rnd(-.5,.5)*c,-c*1.5+this.vz*.12-rnd(-.5,.5)*s);void G;void k}else if(this.rag&&a!=='caido')this.rag.out=1;this.act=a;this.at=0}return this}
  // pierna por cinemática inversa: tobillo en [x,y,z] (espacio del personaje)
  leg(S,l,tx,ty,tz,pitch,rx,ry,rz){const J=this.J;let x=tx-this.tox,y=ty-.005-(PY+this.toff),z=tz;// deshacer giro de cadera
   let c=Math.cos(-ry),d=Math.sin(-ry);[x,z]=[c*x+d*z,-d*x+c*z];c=Math.cos(-rx);d=Math.sin(-rx);[y,z]=[c*y-d*z,d*y+c*z];c=Math.cos(-rz);d=Math.sin(-rz);[x,y]=[c*x-d*y,d*x+c*y];
@@ -185,16 +185,18 @@ class Char{
   // muelles: pelo, tela y prendas sueltas
   if(dt>0){const sf=Math.sin(this.face),cf=Math.cos(this.face),vf=this.vx*sf+this.vz*cf,vs=this.vx*cf-this.vz*sf,H0=this.hr,h=Math.min(dt,.033);const tx=clamp(vf*.06+this.af*.018,-.35,.8)+Math.sin(R.time*9+this.seed)*.018*Math.min(3,this.sp),tz=clamp(-vs*.05-this.as*.011,-.5,.5);H0[2]+=((tx-H0[0])*95-H0[2]*9)*h;H0[0]+=H0[2]*h;H0[3]+=((tz-H0[1])*95-H0[3]*9)*h;H0[1]+=H0[3]*h;
    this.pose[45]=clamp(H0[0],-.45,.95)+(A==='carga'?-.5:0);this.pose[47]=clamp(H0[1],-.6,.6);this.pose[48]=clamp(H0[0]*1.25+.05,-.2,1.3);this.pose[50]=H0[1];
-   const W0=this.wob,V=this.wv,g0=[-this.vx*.0088,-(this.toff-this.off)*.05,-this.vz*.0088];for(let i=0;i<3;i++){V[i]+=((g0[i]-W0[i])*150-V[i]*13)*h;W0[i]=clamp(W0[i]+V[i]*h,-.065,.065)}}
-  this.matrices();
+   const W0=this.wob,V=this.wv,g0=[-this.vx*.0088,-(this.toff-this.off)*.05,-this.vz*.0088];for(let i=0;i<3;i++){V[i]+=((g0[i]-W0[i])*150-V[i]*13)*h;W0[i]=clamp(W0[i]+V[i]*h,-.065,.065)}
+   const ra=viento(this.x,this.z,R.time)*.0026;V[0]+=ra*150*h*.85;V[2]+=ra*150*h*.53;const G=this.gol;if(G){for(let i=0;i<2;i++){G[i+2]+=(-G[i]*120-G[i+2]*11)*h;G[i]=clamp(G[i]+G[i+2]*h,-.5,.5)}}}
+  this.matrices();if(this.rag&&this.w[1][15]){const A=puntos(this),g=this.rag;if(dt>0)g.step(Math.min(dt,.05),A);if(g.w<=0)this.rag=null;else g.aplica(A)}
  }
  matrices(){const P=this.pose,W=this.w,s=this.scale,cy=Math.cos(this.face)*s,sy=Math.sin(this.face)*s,bs=TMPB,L=TMPL,O=this.bones,J=this.J,I=this.inv;
   bs[0]=cy;bs[2]=-sy;bs[5]=s;bs[8]=sy;bs[10]=cy;bs[12]=this.x;bs[13]=this.y;bs[14]=this.z;bs[15]=1;
-  for(let i=0;i<17;i++){const j=J[i],p=PAR[i],o=p<0?null:J[p];trInto(L,j[0]-(o?o[0]:-(this.ox||0)),j[1]-(o?o[1]:-this.off),j[2]-(o?o[2]:0),P[i*3],P[i*3+1],P[i*3+2]+(i===3?this.abd:i===6?-this.abd:0));
+  for(let i=0;i<17;i++){const j=J[i],p=PAR[i],o=p<0?null:J[p];const e=this.gol&&i<8?GPK[i]:0;trInto(L,j[0]-(o?o[0]:-(this.ox||0)),j[1]-(o?o[1]:-this.off),j[2]-(o?o[2]:0),P[i*3]+(e?this.gol[0]*e:0),P[i*3+1],P[i*3+2]+(e?this.gol[1]*e:0)+(i===3?this.abd:i===6?-this.abd:0));
    const M=mul(p<0?bs:W[p],L,W[i]),k=i*16,n=I[i];if(i<3||i>8){for(let r=0;r<12;r++)O[k+r]=M[r]}else for(let c=0;c<3;c++)for(let r=0;r<3;r++)O[k+c*4+r]=M[r]*n[c*4]+M[4+r]*n[c*4+1]+M[8+r]*n[c*4+2];
    for(let r=0;r<3;r++)O[k+12+r]=M[r]*n[12]+M[4+r]*n[13]+M[8+r]*n[14]+M[12+r];O[k+3]=O[k+7]=O[k+11]=0;O[k+15]=1}}
  joint(i){const m=this.w[i];return[m[12],m[13],m[14]]}
 }
+const GPK=[.35,1,-.9,.9,0,0,.9,0];
 const skinTone=c=>{const v=rgb2hsv(hex(c));return hsv2rgb([v[0],Math.min(.66,v[1]*.88),Math.min(.965,v[2]*1.03)])};
 const ABD=.105,CAPR=.0575,CAPT=[.082,.126],GP=new Float32Array(HNV*3),GN=new Float32Array(HNV*3);
 const eyeTone=c=>{const v=rgb2hsv(hex(c));return hsv2rgb([v[0],Math.min(.88,v[1]),clamp(v[2]*.86,.32,.80)])};

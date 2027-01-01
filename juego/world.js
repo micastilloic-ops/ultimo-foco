@@ -22,7 +22,7 @@ const TH=[
  {id:'donosti',n:'San Sebastián',ciudad:'San Sebastián',hub:5,agua:1,wall:[0xf1e6cf,0xe9dcc0,0xf4ecdc,0xe6d2b0],roof:[0x55606e,0x4b5563,0x616c7a],ground:0xb3a88f,sea:[.10,.40,.52],trees:['tamariz','tamariz','platano'],leaf:[.26,.44,.18],g3:[.18,.38,.12],seat:0x55606e,rows:9,min:3,mas:1,fh:3.2,
   env:env({L:[.4,.8,.42],sun:[1,.96,.88],sp:2.1,si:1.1,ex:.80,top:[.12,.38,.76],hor:[.74,.87,.95],gnd:[.48,.50,.44],cov:.58,g1:[.22,.39,.14],g2:[.28,.46,.18]})},
  {id:'coruna',n:'A Coruña',ciudad:'A Coruña',hub:1,agua:1,wall:[0xdfe2e0,0xcfd6d8,0xe6e2d6,0xc6d0d6],roof:[0x3c4654,0x35404e,0x9a5540],ground:0x7d8488,sea:[.05,.11,.18],trees:['pino','laurel','platano'],leaf:[.19,.35,.20],g3:[.15,.32,.14],seat:0x31465c,rows:9,min:3,mas:1,fh:3.1,night:1,esp:1,
-  env:env({L:[-.35,.62,-.6],sun:[.55,.68,1],sp:.62,si:.42,top:[.05,.09,.24],hor:[.22,.32,.5],gnd:[.14,.17,.22],amb:1.45,fd:.0085,night:1,cov:.42,ex:1.2,sat:1.12,g1:[.17,.33,.2],g2:[.21,.39,.24]})},
+  env:env({L:[-.35,.62,-.6],sun:[.55,.68,1],sp:.62,si:.42,top:[.05,.09,.24],hor:[.22,.32,.5],gnd:[.14,.17,.22],amb:1.45,fd:.0085,night:1,moj:.9,cov:.42,ex:1.2,sat:1.12,g1:[.17,.33,.2],g2:[.21,.39,.24]})},
  {id:'icaro',n:'Campus Ícaro',ciudad:'Madrid',hub:4,agua:0,wall:[0xf4f6f7,0xe9edf0,0xfafbfb,0xe2e7eb],roof:[0xdfe5e9,0xd2dae0],ground:0xa4abb0,sea:[.14,.44,.5],trees:['cipres','abedul','cipres'],leaf:[.30,.48,.28],g3:[.20,.42,.17],seat:0xc9a24a,rows:11,min:2,fh:3.4,liso:1,
   env:env({L:[.52,.62,-.46],sun:[1,.97,.90],sp:2.2,ex:.74,top:[.14,.40,.74],hor:[.74,.86,.94],gnd:[.50,.52,.54],fd:.0030,cov:.30,sat:1.05,g1:[.17,.38,.16],g2:[.22,.45,.20]})},
  {id:'cadiz',n:'Cádiz',ciudad:'Cádiz',hub:1,agua:1,wall:[0xfaf5e8,0xf6e6c8,0xf3d6c4,0xe2eae8,0xf6e6b8],roof:[0xc9603f],ground:0xa99a7c,sea:[.08,.42,.58],trees:['palmera','laurel','palmera'],leaf:[.24,.42,.15],g3:[.32,.42,.17],seat:0x2f6f9e,rows:6,min:2,fh:3.15,
@@ -30,9 +30,9 @@ const TH=[
  {id:'madrid',n:'Madrid Centro',ciudad:'Madrid',hub:5,agua:0,wall:[0xf0e2c6,0xe6cfae,0xeadcc4,0xdfc0a4,0xe9e6de],roof:[0x4f5866,0x5b6472],ground:0x9f9a92,sea:[.1,.3,.4],trees:['platano','platano','cipres'],leaf:[.28,.44,.16],g3:[.22,.38,.13],seat:0x39424e,rows:10,min:4,mas:2,fh:3.3,
   env:env({L:[-.52,.70,-.44],sun:[1,.95,.82],sp:2.15,si:1.1,ex:.78,top:[.07,.33,.84],hor:[.70,.85,.97],gnd:[.46,.44,.40],fd:.0024,cov:.34,sat:1.10})},
  {id:'meridiano',n:'El Meridiano',ciudad:'Madrid',hub:5,agua:0,wall:[0xe6cfae,0xdfc0a4],roof:[0x4f5866],ground:0x8f8a82,sea:[.1,.3,.4],trees:['platano'],leaf:[.24,.36,.16],g3:[.2,.3,.14],seat:0x7a1f2a,rows:11,min:4,mas:1,fh:3.2,
-  env:env({...CIELO.eclipse})},
+  env:env({...CIELO.eclipse,moj:.45})},
 ];
-const envDe=(T,h)=>h&&CIELO[h]?(T.cie||(T.cie={}))[h]||(T.cie[h]=env({...CIELO[h],g1:T.env.g1,g2:T.env.g2,g3:T.g3})):T.env;for(const T of TH)T.env.g3=T.g3;
+const envDe=(T,h)=>h&&CIELO[h]?(T.cie||(T.cie={}))[h]||(T.cie[h]=env({...CIELO[h],g1:T.env.g1,g2:T.env.g2,g3:T.g3,moj:T.env.moj||0})):T.env;for(const T of TH)T.env.g3=T.g3;
 const lampC=[1,.78,.42],cyan=[.3,.9,1],cobre=[.75,.45,.25],hierro=[.16,.18,.2];
 // ---------- rótulos, lonas y murales (negocios y marcas inventados) ----------
 const SIGN=['Radio Candil','La Golondrina · autocares','Conservas Marea','Panadería Arrieta','Frutas El Huerto','Electrónica Evaristo','Deportes Paca','Torneo de los Barrios','Bar La Ronda','Ferretería Tuerca','Club Deportivo Candil','Churrería Luz','Autoescuela Rotonda','Fundación Ícaro'];
@@ -115,7 +115,7 @@ function plant(kind,leaf){const g=new Geo(),rd=srand(kind.length*31+7),L=(k,j=.1
  return g.build()}
 const LEAFY=new Set(['roble','cerezo','platano','encina','castano','laurel','acacia','abedul','pino','cipres','arbusto','helecho','palmera','naranjo','olivo','tamariz','chopo','matorral']);
 function scatter(kind,leaf,list,cast=1){if(!list.length)return;R.statics.push({mesh:instanced(plant(kind,leaf),list,3),cast,two:LEAFY.has(kind)||kind.startsWith('flor'),nofar:kind.startsWith('flor')||kind==='junco'})}
-function clearWorld(){R.pet=0;for(const s of R.statics)freeMesh(s.mesh);R.statics=[];R.lamps=[];R.smoke=[];R.bend=[];R.dof=0}
+function clearWorld(){SU.vaciar();R.pet=0;for(const s of R.statics)freeMesh(s.mesh);R.statics=[];R.lamps=[];R.smoke=[];R.bend=[];R.dof=0}
 // agua: w=1 costa recta con oleaje, w=2 río. zc es la distancia a la orilla hacia el sur
 function sea(b,T,zc,y=-.75,w=1){b.disc(0,y,0,480,T.sea,8,72);R.isl=[0,0,zc,w]}
 // relieve lejano de cada tierra: altura máxima, dónde empieza y dónde culmina
@@ -140,7 +140,8 @@ function buildStadium(ti,HWf,HLf,small,cA,cB,lit,o={}){
  {const n=256,d=new Uint8Array(n*n*4),k=75/75;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=(i/n-.5)*150,z=(j/n-.5)*150,q=(j*n+i)*4,ex=Math.abs(x)-MX,ez=Math.abs(z)-MZ,out0=Math.max(ex,ez);d[q]=out0<(small?1.8:26)?255:0;d[q+1]=0;d[q+2]=out0<(small?1.8:26)?255:0;d[q+3]=255}setSplat(d,n)}R.hub=T.hub;if(T.agua===1)sea(b,T,RR+4,-.85);else R.isl=[0,0,900,1];R.statics.push({mesh:b.build()});
  const pal=[...cA,...cA,...cB,0xf3efe6,0x39424e,0xd8a23a],goalW=small?(HWf<9?1.5:2.5):3.66,GH=small?2.05:2.44,posts=[],nets=[];
  for(const s of[-1,1]){const z=s*HLf,W=[.97,.97,.95],D=small?1.4:2.1,pr=.06;for(const x of[-goalW,goalW]){g.cyl(x,-.1,z,pr,pr,GH+.1+pr,W,14,10);posts.push([[x,0,z],[x,GH,z],pr])}g.beam([-goalW,GH,z],[goalW,GH,z],pr,W,10,14);posts.push([[-goalW,GH,z],[goalW,GH,z],pr]);for(const x of[-goalW,goalW]){g.beam([x,GH,z],[x,GH*.86,z+s*D*.45],.03,W,23,8);g.beam([x,GH*.86,z+s*D*.45],[x,.03,z+s*D],.03,W,23,8);g.beam([x,.03,z],[x,.03,z+s*D],.03,W,23,8)}g.beam([-goalW,.03,z+s*D],[goalW,.03,z+s*D],.03,W,23,8);const nt=new Net(goalW,GH,z,s,D);nt.D=D+.35;nets.push(nt);R.statics.push({mesh:nt.mesh,two:1})}
- for(const x of[-1,1])for(const z of[-1,1]){g.cyl(x*HWf,0,z*HLf,.022,.018,1.5,[.95,.85,.3],8,10);g.quad([x*HWf,1.15,z*HLf],[x*HWf+.42,1.2,z*HLf+.05],[x*HWf+.42,1.45,z*HLf+.05],[x*HWf,1.5,z*HLf],C(cA[0]),2);g.quad([x*HWf+.42,1.2,z*HLf+.05],[x*HWf,1.15,z*HLf],[x*HWf,1.5,z*HLf],[x*HWf+.42,1.45,z*HLf+.05],C(cA[0]),2)}
+ for(const x of[-1,1])for(const z of[-1,1]){g.cyl(x*HWf,0,z*HLf,.022,.018,1.5,[.95,.85,.3],8,10);ponTela(new Tela([x*HWf+.02,1.5,z*HLf],[1,0,0],[0,-1,0],.44,.34,5,4,(i,j)=>C(cA[Math.abs(j-.5)<.18?1:0]),i=>i===0,{f:5}))}
+ if(!small)for(const x of[-1,1])for(const[z,k]of[[-HLf*.42,0],[HLf*.18,0],[HLf*.62,1]]){const X=x*(MX+1.9),c=k?cB:cA,t=ponTela(new Tela([X,4.75,z],[0,0,1],[0,-1,0],2.8,1.8,9,6,(i,j)=>C(c[(i>.33&&i<.67)?1:0]),i=>i===0,{f:5.5,dir:[.25,0,1]})),pg=new Geo();pg.beam([0,0,0],[0,3.7,0],.03,[.86,.84,.80],23,6);const e={mesh:pg.build(),M:ident(),cast:1,nofar:1,mov:1};R.statics.push(e);t.ond=[X,1.2,z,rnd(6),e]}
  // vallas con anuncios
  const ads=T.id==='icaro'?[13,2,13,4,8,13,12,0]:[0,2,1,7,3,11,12,small?6:4,7,0,5,8,9];let ai=0;const board=(x,z,l,ry)=>{const F=g.at(x,0,z,ry);F.B(0,0,-.12,l,.9,.1,[.2,.22,.25],10);F.S(ads[ai++%ads.length],0,.06,-.065,l-.06,.8,night||T.id==='icaro'?.8:.35);F.beam([-l/2,0,-.6],[-l/2,.85,-.14],.03,hierro,23)};
  if(!jaula)for(let z=-MZ+2;z<MZ-1.5;z+=3.7){board(-MX+.35,z+1.6,3.6,FR);board(MX-.35,z+1.6,3.6,-FR)}if(!jaula)for(let x=-MX+1.6;x<MX-3;x+=3.7)if(Math.abs(x+1.8)>goalW+2.2){board(x+1.8,MZ-.35,3.6,Math.PI);board(x+1.8,-MZ+.35,3.6,0)}
