@@ -14,5 +14,5 @@ Se habla en español, de tú. Regla: no contar la historia (giros, identidades, 
 
 ## Cómo funciona
 - `android/src`: WebView con el juego dentro (`assets/web`), servido en `https://appassets.androidplatform.net`. No cambiar ese origen ni el paquete `app.ultimofoco`: se perderían las partidas.
-- `Contenido.java`: comprueba firma y huella, guarda la versión y la usa al cargar la portada. Si no arranca tres veces, vuelve a la de la app.
+- `Contenido.java`: comprueba firma y huella, guarda la versión y la usa al cargar la portada. Si da error al arrancar dos veces seguidas, vuelve a la de la app.
 - `juego/app.js`: enlace con la app (mando, atrás, versiones, pantalla de la tele).

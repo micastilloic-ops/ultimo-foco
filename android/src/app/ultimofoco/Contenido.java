@@ -21,7 +21,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import org.json.JSONObject;
 
-/** Qué versión del juego se enseña: la que trae la app o una descargada, firmada y más nueva. Si no arranca tres veces, se descarta. */
+/** Qué versión del juego se enseña: la que trae la app o una descargada, firmada y más nueva. Si da error o no termina de arrancar dos veces, se descarta. */
 class Contenido {
   interface Aviso { void estado(String json); }
   static final String RAIZ = "__RAIZ__", APK = "__APK__", CLAVE = "__CLAVE__";
@@ -47,12 +47,19 @@ class Contenido {
   synchronized void elige() {
     int n = p.getInt("v", 0), t = p.getInt("intentos", 0);
     File f = new File(dir, String.valueOf(n));
-    if (n > base && t >= 3) { Log.w(MainActivity.TAG, "versión descartada " + n); p.edit().putInt("mala", n).putInt("v", 0).putInt("intentos", 0).commit(); n = 0; }
-    if (n > base && new File(f, "index.html").isFile()) { activa = f; v = n; p.edit().putInt("intentos", t + 1).commit(); }
+    if (n > base && t >= 2) { Log.w(MainActivity.TAG, "versión descartada " + n); p.edit().putInt("mala", n).putInt("v", 0).putInt("intentos", 0).commit(); n = 0; }
+    if (n > base && new File(f, "index.html").isFile()) { activa = f; v = n; }
     else { activa = null; v = base; }
     File[] L = dir.listFiles();
     if (L != null && !corre) for (File x : L) if (activa == null || !x.getName().equals(activa.getName())) borra(x);
     Log.i(MainActivity.TAG, "versión del juego " + v + (activa == null ? " (de la app)" : " (descargada)"));
+  }
+  /** La versión descargada ha dado un error grave o ha tardado demasiado antes de avisar de que ya funciona. */
+  synchronized void falla() {
+    if (activa == null || p.getInt("v", 0) != v) return;
+    int t = p.getInt("intentos", 0) + 1;
+    p.edit().putInt("intentos", t).commit();
+    Log.w(MainActivity.TAG, "fallo al arrancar la versión " + v + " (" + t + ")");
   }
   void arranco() { p.edit().putInt("intentos", 0).apply(); }
   InputStream abre(String r) {

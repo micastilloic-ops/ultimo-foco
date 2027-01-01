@@ -57,6 +57,7 @@ public class MainActivity extends Activity implements InputManager.InputDeviceLi
     web.setWebChromeClient(new WebChromeClient() {
       @Override public boolean onConsoleMessage(ConsoleMessage m) {
         Log.i(TAG, "js " + m.messageLevel() + " " + m.message() + " @" + m.sourceId() + ":" + m.lineNumber());
+        if (!listo && m.messageLevel() == ConsoleMessage.MessageLevel.ERROR && m.message().startsWith("Uncaught")) falla();
         return true;
       }
     });
@@ -64,10 +65,23 @@ public class MainActivity extends Activity implements InputManager.InputDeviceLi
     web.requestFocus();
     ((InputManager) getSystemService(Context.INPUT_SERVICE)).registerInputDeviceListener(this, null);
     web.loadUrl(CASA);
+    contenido.busca(true, aviso);
   }
 
-  @Override protected void onResume() { super.onResume(); web.onResume(); inmersivo(); contenido.busca(false, aviso); }
-  @Override protected void onPause() { web.onPause(); super.onPause(); }
+  // ---------- ¿ha arrancado? ----------
+  volatile boolean listo, fallo;
+  final Runnable tarde = new Runnable() { @Override public void run() { if (!listo) falla(); } };
+  void vigila() { web.removeCallbacks(tarde); if (!listo) web.postDelayed(tarde, 90000); }
+  /** Una vez por carga. Recargar pasa, si toca, a la versión que trae la app. */
+  void falla() {
+    if (fallo) return;
+    fallo = true;
+    contenido.falla();
+    if (contenido.activa != null) web.postDelayed(new Runnable() { @Override public void run() { if (!listo) web.loadUrl(CASA); } }, 1500);
+  }
+
+  @Override protected void onResume() { super.onResume(); web.onResume(); vigila(); inmersivo(); contenido.busca(false, aviso); }
+  @Override protected void onPause() { web.removeCallbacks(tarde); web.onPause(); super.onPause(); }
   @Override protected void onDestroy() {
     ((InputManager) getSystemService(Context.INPUT_SERVICE)).unregisterInputDeviceListener(this);
     web.destroy();
@@ -95,6 +109,7 @@ public class MainActivity extends Activity implements InputManager.InputDeviceLi
 
   // ---------- archivos del juego ----------
   class Cliente extends WebViewClient {
+    @Override public void onPageStarted(WebView v, String u, android.graphics.Bitmap i) { listo = fallo = false; vigila(); }
     @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
       if (HOST.equals(r.getUrl().getHost())) return false;
       abre(new Intent(Intent.ACTION_VIEW, r.getUrl()));
@@ -129,7 +144,7 @@ public class MainActivity extends Activity implements InputManager.InputDeviceLi
 
   // ---------- lo que el juego puede pedir a la app ----------
   class Puente {
-    @JavascriptInterface public void listo() { contenido.arranco(); }
+    @JavascriptInterface public void listo() { listo = true; contenido.arranco(); Log.i(TAG, "listo"); }
     @JavascriptInterface public String info() { return contenido.info(); }
     @JavascriptInterface public void busca() { contenido.busca(true, aviso); }
     @JavascriptInterface public boolean pantalla() {
