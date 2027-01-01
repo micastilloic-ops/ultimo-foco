@@ -1,6 +1,8 @@
 "use strict";
 /* Bucle, esperas, efectos, entrada e interfaz básica. */
 const waits=[],tweens=[];let FF=1;
+// ritmo general del juego: se elige en Menú > Gráficos y cámara
+const PASO={tranquilo:.84,normal:.94,rapido:1.06};let PASOM='tranquilo';try{const p=localStorage.getItem('foco-paso');if(PASO[p])PASOM=p}catch(_){}
 const wait=s=>new Promise(r=>waits.push({t:s,r}));
 const tween=(d,f)=>new Promise(r=>tweens.push({t:0,d,f,r}));
 const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,easeOut=k=>1-Math.pow(1-k,3);
@@ -18,6 +20,9 @@ const $=s=>document.getElementById(s);
 function h(tag,cls,txt,...kids){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined&&txt!==null)e.textContent=txt;for(const k of kids)if(k)e.append(k);return e}
 const vis=(id,on)=>$(id).classList.toggle('off',!on);
 let BOT=null;// piloto automático para pruebas
+// el mismo toque que abre un menú no puede elegir la opción que aparece debajo del dedo
+let tocaE=null,tocaT=0,askT=0;addEventListener('pointerdown',e=>{tocaE=e.target;tocaT=performance.now()},true);
+addEventListener('click',e=>{if(!e.isTrusted||!e.detail||!tocaE||!e.target.closest)return;const b=e.target.closest('button,#dlg');if(b&&(!b.contains(tocaE)||(b.closest('#ask')&&tocaT-askT<200))){e.stopPropagation();e.preventDefault()}},true);
 function tap(e,f){e.addEventListener('click',ev=>{ev.stopPropagation();Snd.init();Snd.play('tap');f(ev)});return e}
 const cc=c=>'#'+c.toString(16).padStart(6,'0');
 // aviso breve
@@ -38,7 +43,7 @@ function ask(o){
   const done=i=>{if(!curAsk)return;curAsk=null;m.classList.add('off');res(i)};
   if(o.head)m.append(o.head);if(o.t)m.append(h('div','at',o.t));if(o.s)m.append(h('div','as',o.s));
   const g=h('div','ag'+(o.list?' list':'')+(o.ico?' ico':'')+(o.gen?' gen':''));o.opts.forEach((p,i)=>{if(p.sep)g.append(h('div','sep',p.sep));const b=h('button','ab'+(p.k?' '+p.k:''),null,p.ico?icon(p.ico):null,p.pic||null,h('b',null,p.t),p.s?h('small',null,p.s):null,p.r?h('em',null,p.r):null);if(p.c!==undefined)b.style.setProperty('--c',cc(p.c));if(p.off)b.disabled=true;tap(b,()=>done(i));g.append(b)});m.append(g);
-  curAsk={o,done};
+  curAsk={o,done};askT=performance.now();
   if(BOT){const ok=o.opts.map((p,i)=>i).filter(i=>!o.opts[i].off);const i=BOT.ask?BOT.ask(o,ok):ok[rnd(ok.length)|0];waits.push({t:.05,r:()=>done(i)})}})}
 // barra de precisión: devuelve 0..1
 let curTime=null;
@@ -58,7 +63,7 @@ $('zone').addEventListener('pointerdown',e=>{if(jid!==null)return;jid=e.pointerI
 $('zone').addEventListener('pointermove',e=>{if(e.pointerId!==jid)return;let x=e.clientX-j0[0],y=e.clientY-j0[1];let d=Math.hypot(x,y);const m=46,mx=m*1.7;/* si el dedo se aleja, la base lo sigue: cambiar de sentido es inmediato */if(d>mx){const q=1-mx/d;j0[0]+=x*q;j0[1]+=y*q;x*=mx/d;y*=mx/d;d=mx;stick.style.left=j0[0]+'px';stick.style.top=j0[1]+'px'}inp.far=d>m*1.3;stick.classList.toggle('far',inp.far);const v=clamp((d-6)/(m-6),0,1);if(d>m){x*=m/d;y*=m/d}knob.style.transform=`translate(${x}px,${y}px)`;const l=Math.hypot(x,y)||1;inp.x=x/l*v;inp.y=-y/l*v});
 for(const v of['pointerup','pointercancel'])$('zone').addEventListener(v,e=>{if(e.pointerId!==jid)return;jid=null;inp.x=inp.y=0;inp.far=false;knob.style.transform='';stick.classList.remove('on','far');stick.style.left=stick.style.top=''});
 $('czone').addEventListener('pointerdown',e=>{cid=e.pointerId;cx=e.clientX});$('czone').addEventListener('pointermove',e=>{if(e.pointerId===cid){inp.cam+=(e.clientX-cx)*.008;cx=e.clientX}});for(const v of['pointerup','pointercancel'])$('czone').addEventListener(v,()=>cid=null);
-document.querySelectorAll('#btns button').forEach(b=>{const a=b.dataset.a;b.addEventListener('pointerdown',e=>{e.preventDefault();Snd.init();if(a==='run'){inp.sprint=1;b.t0=performance.now()}else onAct(a)});if(a==='run')b.addEventListener('pointerup',()=>{if(performance.now()-b.t0<230)onAct('dash')});for(const v of['pointerup','pointercancel','pointerleave'])b.addEventListener(v,()=>{if(a==='run')inp.sprint=0})});
+document.querySelectorAll('#btns button').forEach(b=>{const a=b.dataset.a;b.addEventListener('pointerdown',e=>{e.preventDefault();Snd.init();if(a==='run'){inp.sprint=1;b.t0=performance.now()}else onAct(a);b.classList.remove('toca');void b.offsetWidth;b.classList.add('toca')});if(a==='run')b.addEventListener('pointerup',()=>{if(performance.now()-b.t0<230)onAct('dash')});for(const v of['pointerup','pointercancel','pointerleave'])b.addEventListener(v,()=>{if(a==='run')inp.sprint=0})});
 addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)||k==='enter'&&!curAsk)e.preventDefault();if(e.repeat)return;keys[k]=1;Snd.init();
  if(curTime&&(k===' '||k==='j'||k==='enter'))return curTime.done();if((k===' '||k==='j'||k==='enter')&&saltaTec())return;if(typeof curAim!=='undefined'&&curAim){if(k===' '||k==='j'||k==='k'||k==='enter')curAim.done();return}if(curAsk){const n=+k-1;if(n>=0&&n<curAsk.o.opts.length&&!curAsk.o.opts[n].off)curAsk.done(n);return}if(dlg&&(k===' '||k==='j'||k==='enter'))return dlgNext();
  if(k==='j'||k==='enter'||k===' ')onAct('a');if(k==='k')onAct('b');if(k==='l')onAct('c');if(k==='i'||k==='f')onAct('dash');if(k==='escape'||k==='p')onAct('pause')});

@@ -15,9 +15,9 @@ const curve=(...k)=>{const n=k.length/2,X=[],Y=[],D=[],m=[];for(let i=0;i<n;i++)
  return x=>{const q=x<0?0:x>1.6?400:x*250,i=q|0;return T[i]+(T[i+1]-T[i])*(q-i)}};
 const VY=curve(0,0,.085,.088,.47,.486,.875,.904,.98,.992,1.06,1.055,1.2,1.152,1.385,1.288,1.452,1.352,1.52,1.420), // altura del cuerpo
  VS=curve(0,0,.79,.838,.90,.924,.98,.992,1.06,1.055,1.2,1.152,1.385,1.288,1.452,1.352,1.52,1.420), // bajo de la camiseta, más corto
- VW=curve(0,.93,.70,.93,.80,.86,.90,.775,1.0,.725,1.1,.715,1.22,.745,1.34,.765,1.40,.77,1.46,.755), // ancho
+ VW=curve(0,.93,.70,.93,.80,.84,.90,.735,1.0,.685,1.1,.70,1.22,.775,1.34,.812,1.40,.80,1.46,.755), // ancho
  VD=curve(0,.97,.70,.97,.80,.91,.92,.86,1.05,.83,1.22,.87,1.36,.90,1.46,.88); // fondo
-const PRO={sh:.755,arm:.925,ar:.88,hand:.985,hipx:.885,leg:.935,foot:1.02,head:1.46};
+const PRO={sh:.805,arm:.925,ar:.90,hand:1.06,hipx:.90,leg:.95,foot:1.10,head:1.46};
 const J=J0.map(([x,y,z],i)=>i>=3&&i<=8?[x*PRO.sh,VY(1.385)-[0,.28,.526][(i-3)%3]*PRO.arm,z]:i>=9&&i<=14?[x*PRO.hipx,VY(y),z]:i===16?[0,VY(y),z*.88]:[x,VY(y),z*.9]),HO=[0,1.517,-.002];J[15]=[0,HO[1]+.037*PRO.head,-.09*PRO.head];
 const HEADY=HO[1]+.024; // altura del centro de la cara
 const L1=J[9][1]-J[10][1],L2=J[10][1]-J[11][1],PY=J[0][1];
@@ -80,8 +80,8 @@ function physique(k){const w=k.w||1,f=k.fem?1:0,q=1+(w-1)*.8,sh=(1+(w-1)*.55)*(f
  const torso=(p,n,o,N)=>{const y=p[1],top=n==='escote'||n==='camiseta'||n==='larga',sk=n==='pantalon'||n==='vaquero'||n==='falda',r=top?lerp(prof(y),nk,sstep(1.375,1.465,y)):prof(y),x0=p[0];p[0]*=r;p[2]*=lerp(1,r,.85);
   if(f&&(n==='camiseta'||n==='larga')&&p[2]>0){const x=Math.abs(x0);p[2]+=.016*Math.exp(-(((x-.070)/.060)**2)-(((y-1.262)/.060)**2))}
   if(w>1.08&&y<1.25&&y>.86&&p[2]>0&&n!=='escote')p[2]+=(w-1.08)*.14*Math.exp(-(((y-1.05)/.13)**2));
-  if(top&&n!=='escote'&&y<.93){const t=1+.055*sstep(.93,.81,y);p[0]*=t;p[2]*=t}
-  if(sk){const t=1-(n==='pantalon'?.13:n==='falda'?.24:.17)*sstep(n==='falda'?.72:.80,.865,y);p[0]*=t;p[2]*=t}
+  if(top&&n!=='escote'&&y<.93){const t=1+.10*sstep(.96,.84,y);p[0]*=t;p[2]*=t}
+  if(sk){const t=1-(n==='pantalon'?.17:n==='falda'?.24:.17)*sstep(n==='falda'?.72:.80,.865,y);p[0]*=t;p[2]*=t}
   const Y=top?VS:VY,a=VW(y),c=VD(y);
   if(N){const e=.012,Yd=Math.max(.3,(Y(y+e)-Y(y-e))/(2*e)),ad=(VW(y+e)-VW(y-e))/(2*e),cd=(VD(y+e)-VD(y-e))/(2*e),nx=N[0]/a,nz=N[2]/c,ny=(N[1]-p[0]*ad*nx-p[2]*cd*nz)/Yd,l=Math.hypot(nx,ny,nz)||1;N[0]=nx/l;N[1]=ny/l;N[2]=nz/l}
   p[0]*=a;p[2]*=c;

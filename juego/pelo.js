@@ -65,13 +65,13 @@ function addHair(g,k,lod,hc,hs,id,hw=1){
  // superficie de una rejilla con normales suaves
  const malla=(P,uv,ao,tone,wr)=>{const n=P.length,m=P[0].length,b=g.k;for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=P[Math.max(0,i-1)][j],b2=P[Math.min(n-1,i+1)][j],c=P[i][wr?(j+m-2)%(m-1):Math.max(0,j-1)],d=P[i][wr?(j+1)%(m-1):Math.min(m-1,j+1)];let N=cross(sub(d,c),sub(b2,a)),l=vlen(N);N=l<1e-7?norm(sub(P[i][j],CC)):[N[0]/l,N[1]/l,N[2]/l];if(dot3(N,sub(P[i][j],CC))<0)N=[-N[0],-N[1],-N[2]];g.v(B(P[i][j]),N,uv(i,j),tint(tone),15,HB,[1,0,0],ao(i,j))}
   for(let i=0;i<n-1;i++)for(let j=0;j<m-1;j++){const a=b+i*m+j;g.t.push(a,a+1,a+m,a+1,a+m+1,a+m)}};
- const vol=(a,e)=>st.v?st.v(a,e):0,gros=(a,e)=>{if(!st.v)return 0;const e0=atYe(a,hline(a)-.25),t=(e-e0)/(FR-e0);if(t<=0)return 0;const q=Math.min(1,t/.20);let th=vol(a,e)*Math.sqrt(1-(1-q)*(1-q));if(hat){const p=scalp(a,e,0);th=p[1]>rim(p[2])-.6?Math.min(th,.10):Math.min(th,1.1)}return th},sobre=p=>hat&&p[1]>rim(p[2])-.2;
+ const vol=(a,e)=>st.v?st.v(a,e)*1.22+.45*sstep(.35,1.2,e):0,gros=(a,e)=>{if(!st.v)return 0;const e0=atYe(a,hline(a)-.25),t=(e-e0)/(FR-e0);if(t<=0)return 0;const q=Math.min(1,t/.20);let th=vol(a,e)*Math.sqrt(1-(1-q)*(1-q));if(hat){const p=scalp(a,e,0);th=p[1]>rim(p[2])-.6?Math.min(th,.10):Math.min(th,1.1)}return th},sobre=p=>hat&&p[1]>rim(p[2])-.2;
  // casco
  if(st.v){const na=[56,32,18][lod],ne=[13,8,5][lod],P=[];for(let j=0;j<=ne;j++){const t=Math.pow(j/ne,1.35),row=[];for(let i=0;i<=na;i++){const a=-Math.PI+(i%na)/na*6.28318,e0=atYe(a,hline(a)-.25),e=j===ne?FR-1e-3:e0+(FR-e0)*t,q=Math.min(1,t/.20);void q;row.push(scalp(a,e,.07+gros(a,e+1e-4)))}P.push(row)}
   malla(P,(i,j)=>[j/na*.48,i/ne],(i)=>.72+.28*Math.min(1,i/ne*2.4),1,1)}
  // mechones
  const pon=([a,y,L,w,f,o])=>{let yy=y;if(hat){const p=scalp(a,atYe(a,Math.min(yy,12)),0);if(sobre(p)){if(!o.f&&!o.s&&y>rim(p[2])+3.2)return;yy=rim(p[2])-.35;L*=o.f?.62:.86;L=Math.min(L,o.f?5.2:L);w*=o.f?.9:1}}
-  yy=Math.min(yy,12.2);const e=atYe(a,yy),q=lockPath(a,e,L*r(.97,1.03),f,{n:L>18?13:L>11?9:7,lift:hat&&yy!==y?.12:o.lift??.35,grav:o.grav??.55,off:o.off??.6,base:hat?.08:gros(a,e)*(o.cono?.35:.45),pega:o.pega||0,suelta:o.suelta,cas:o.cono?0:gros,face:o.f||o.s,bend:o.bend||0,curl:o.c||(o.w2?[.55,.30,a*3]:0)}),lg=L>16?1:L>10?.45:0;
+  yy=Math.min(yy,12.2);if(!hat){L*=o.cono?1.22:o.f?1.03:1.05;w*=o.cono?1.10:1.02}const e=atYe(a,yy),q=lockPath(a,e,L*r(.97,1.03),f,{n:L>18?13:L>11?9:7,lift:hat&&yy!==y?.12:o.lift??.35,grav:o.grav??.55,off:o.off??.6,base:hat?.08:gros(a,e)*(o.cono?.35:.45),pega:o.pega||0,suelta:o.suelta,cas:o.cono?0:gros,face:o.f||o.s,bend:o.bend||0,curl:o.c||(o.w2?[.55,.30,a*3]:0)}),lg=L>16?1:L>10?.45:0;
   clump(q.P,q.N,w,1,{th:o.th??(o.cono?.62:.50),pw:o.pw,q:o.q,cono:o.cono,sway:lg,fl:lg*.3,ao:o.f?.74:.62,prof:o.c?t=>(.72+.28*sstep(0,.2,t))*Math.pow(1-Math.pow(t,3.2),.8):0})};
  for(const m of st.L)pon(m);
  // cresta: aletas grandes de la frente a la nuca, con los lados rapados

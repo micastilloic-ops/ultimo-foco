@@ -52,7 +52,7 @@ class Net{
   this.o2=this.P.length;for(let i=0;i<=TU;i++)for(let j=0;j<=TV;j++){const v=j/TV;this.add([lerp(-gw,gw,i/TU),lerp(gh,TB,v),zl+s*Db*v],j===0||i===0||i===TU||j===TV)}
   const lk=(a,b)=>{const A=this.P[a],B=this.P[b];this.L.push([a,b,Math.hypot(A.x-B.x,A.y-B.y,A.z-B.z)*1.045])};
   for(let i=0;i<=NU;i++)for(let j=0;j<=NV;j++){if(i<NU)lk(id(i,j),id(i+1,j));if(j<NV)lk(id(i,j),id(i,j+1))}const i2=(i,j)=>this.o2+i*(TV+1)+j;for(let i=0;i<=TU;i++)for(let j=0;j<=TV;j++){if(i<TU)lk(i2(i,j),i2(i+1,j));if(j<TV)lk(i2(i,j),i2(i,j+1))}
-  const c=[.9,.92,.94],M0=.13,per=D*2+gw*2;for(let i=0;i<=NU;i++)for(let j=0;j<=NV;j++)g.vert(this.pos(id(i,j)),c,22,[i/NU*per/M0,j/NV*gh/M0]);for(let i=0;i<=TU;i++)for(let j=0;j<=TV;j++)g.vert(this.pos(i2(i,j)),c,22,[i/TU*gw*2/M0,j/TV*Db/M0]);
+  const c=[.9,.92,.94],M0=.13,per=D*2+gw*2;for(let i=0;i<=NU;i++)for(let j=0;j<=NV;j++)g.vert(this.pos(id(i,j)),c,22,[i/NU*per/M0,j/NV*gh/M0],[0,0,1]);for(let i=0;i<=TU;i++)for(let j=0;j<=TV;j++)g.vert(this.pos(i2(i,j)),c,22,[i/TU*gw*2/M0,j/TV*Db/M0],[0,0,1]);
   const q=(a,b,c2,d)=>{g.tri(a,b,c2);g.tri(c2,b,d)};for(let i=0;i<NU;i++)for(let j=0;j<NV;j++)q(id(i,j),id(i+1,j),id(i,j+1),id(i+1,j+1));for(let i=0;i<TU;i++)for(let j=0;j<TV;j++)q(i2(i,j),i2(i+1,j),i2(i,j+1),i2(i+1,j+1));
   this.mesh=g.build(true);this.act=1.2;for(let i=0;i<50;i++)this.sim(1/60);this.act=0;this.sync()}
  pos(i){const p=this.P[i];return[p.x,p.y,p.z]}
