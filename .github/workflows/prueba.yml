@@ -4,7 +4,7 @@ permissions: {contents: write}
 jobs:
   emulador:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
       - run: |
